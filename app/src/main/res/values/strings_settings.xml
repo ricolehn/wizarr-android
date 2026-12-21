@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_look">Appearance</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_privacy">Security</string>
+    <string name="settings_about">About</string>
+
+    <string name="settings_signed_in">Signed in as %1$s</string>
+    <string name="settings_key_only">Connected with an API key</string>
+    <string name="settings_demo_text">Nothing you do here is real.</string>
+    <string name="settings_wizarr_version">Wizarr %1$s</string>
+    <string name="settings_address_same">Same as this app</string>
+    <string name="settings_open_web">Open Wizarr in the browser</string>
+    <string name="settings_open_web_text">For the wizard, alerts and everything else</string>
+
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic">Colours of your wallpaper</string>
+    <string name="settings_dynamic_text">Instead of the red of Wizarr</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_widget">Widget</string>
+    <string name="settings_widget_text">Your server at a glance, on your home screen</string>
+
+    <string name="notify_joined">Somebody joined</string>
+    <string name="notify_joined_text">When a guest used an invite</string>
+    <string name="notify_expiring">Access ends soon</string>
+    <string name="notify_expiring_text">Three days before, with a button to extend it</string>
+    <string name="notify_servers">Server offline</string>
+    <string name="notify_servers_text">When Wizarr cannot reach a media server</string>
+    <string name="notify_servers_no_session">Needs a sign-in with your password</string>
+    <string name="notify_how">The app asks your server about every half hour. Nobody else is involved.</string>
+    <string name="notify_demo">The demo has no server, so nothing will be sent.</string>
+    <string name="notify_blocked">Notifications are turned off in Android</string>
+    <string name="notice_joined">%1$s joined</string>
+    <plurals name="notice_joined_many">
+        <item quantity="one">%d person joined</item>
+        <item quantity="other">%d people joined</item>
+    </plurals>
+    <string name="notice_ending">Access of %1$s ends %2$s</string>
+    <string name="notice_ending_text">After that, Wizarr removes the account or turns it off.</string>
+    <string name="notice_down">%1$s is offline</string>
+    <string name="notice_down_text">Wizarr cannot reach this server. Nobody can join it until it is back.</string>
+    <string name="notice_extend_failed">Access was not extended</string>
+    <string name="notice_open_app">Open the app to try again</string>
+
+    <string name="lock_setting">App lock</string>
+    <string name="lock_setting_text">Asks for your fingerprint, face or screen lock after a minute away</string>
+    <string name="lock_missing">Set up a screen lock in Android first</string>
+    <string name="lock_prompt">Unlock Wizarr</string>
+    <string name="lock_title">Wizarr is locked</string>
+    <string name="unlock">Unlock</string>
+
+    <string name="settings_policy">Privacy policy</string>
+    <string name="settings_delete_data">Delete my data</string>
+    <string name="settings_delete_data_text">What is stored where, and how to remove it</string>
+    <string name="settings_docs">Help with Wizarr</string>
+    <string name="settings_source">Source code</string>
+    <string name="settings_version">Version</string>
+
+    <string name="sign_out">Sign out</string>
+    <string name="settings_leave_demo">Leave the demo</string>
+    <string name="sign_out_title">Sign out?</string>
+    <string name="sign_out_text">The app deletes its API key on the server, and everything about the server from this phone. Your people and invites stay as they are.</string>
+    <string name="sign_out_text_key">The app forgets the server and the API key. The key itself keeps working until you delete it in Wizarr.</string>
+    <string name="sign_out_key_stays">The key is still on the server</string>
+    <string name="sign_out_key_stays_text">The app could not delete its API key “%1$s”. You can sign out anyway and delete the key later in Wizarr, under Settings, API keys.</string>
+    <string name="sign_out_anyway">Sign out anyway</string>
+
+    <string name="address_title">Address for invites</string>
+    <string name="address_text">Links and QR codes for guests use this address. Leave it empty to use the one this app is connected to.</string>
+    <string name="address_field">Public address</string>
+    <string name="address_invalid">This is not a web address</string>
+
+    <string name="keys_title">API keys</string>
+    <string name="keys_text">Apps and scripts with access</string>
+    <string name="keys_about">Whoever has one of these keys can do almost everything with your Wizarr. Delete the ones you no longer use.</string>
+    <string name="keys_none">No API keys</string>
+    <string name="keys_none_text">Create one for a dashboard or a script.</string>
+    <string name="keys_own">This app</string>
+    <string name="keys_unused">Never used</string>
+    <string name="keys_used">Used %1$s</string>
+    <string name="keys_delete_title">Delete “%1$s”?</string>
+    <string name="keys_delete_text">Whatever uses this key loses its access at once.</string>
+    <string name="keys_new">New API key</string>
+    <string name="keys_new_text">Name it after the thing that will use it, so that you recognise it later.</string>
+    <string name="keys_name">Name</string>
+    <string name="keys_create">Create</string>
+    <string name="keys_created_text">Copy the key now. Wizarr shows it only this once.</string>
+
+    <string name="admins_title">Administrators</string>
+    <string name="admins_text">People who can sign in to Wizarr</string>
+    <string name="admins_about">These people can sign in to Wizarr and change everything.</string>
+    <string name="admins_you">You</string>
+    <string name="admins_since">since %1$s</string>
+    <plurals name="admins_passkeys">
+        <item quantity="one">%d passkey</item>
+        <item quantity="other">%d passkeys</item>
+    </plurals>
+    <string name="admins_manage">Manage in Wizarr</string>
+
+    <string name="licences_title">Licences</string>
+    <string name="licences_text">This app stands on the work of others. Thank you.</string>
+    <string name="licences_project">Open the project</string>
+</resources>

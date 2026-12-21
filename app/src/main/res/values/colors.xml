@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="logo_red">#D03143</color>
+    <color name="canvas_light">#F1F3F6</color>
+    <color name="canvas_dark">#0A0C10</color>
+    <color name="canvas">@color/canvas_light</color>
+    <color name="shortcut">#F1F3F6</color>
+</resources>

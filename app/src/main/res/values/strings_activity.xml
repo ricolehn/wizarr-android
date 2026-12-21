@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="span_week">7 days</string>
+    <string name="span_month">30 days</string>
+    <string name="span_quarter">3 months</string>
+    <string name="span_year">1 year</string>
+    <string name="span_week_heading">Last 7 days</string>
+    <string name="span_month_heading">Last 30 days</string>
+    <string name="span_quarter_heading">Last 3 months</string>
+    <string name="span_year_heading">Last 12 months</string>
+    <string name="activity_watched_in">Watch time · %1$s</string>
+    <string name="activity_more">%1$s more than before</string>
+    <string name="activity_less">%1$s less than before</string>
+    <string name="activity_same">About as much as before</string>
+    <string name="activity_week">%1$s – %2$s</string>
+    <string name="activity_people">People</string>
+    <string name="activity_average">Per play</string>
+    <string name="activity_chart">Watch time, %1$s. Most: %2$s, %3$s.</string>
+    <string name="activity_chart_bar">%1$s: %2$s, %3$s</string>
+    <string name="activity_top_people">Top people</string>
+    <string name="activity_top_titles">Most played</string>
+    <string name="activity_none">Nothing watched in this time</string>
+    <string name="activity_none_text">Plays on your servers appear here a moment after they start.</string>
+    <string name="activity_sign_in_text">Sign in with your password to see what was watched, title by title.</string>
+
+    <string name="history">History</string>
+    <string name="history_search">Search titles, people and devices</string>
+    <string name="history_today">Today</string>
+    <string name="history_yesterday">Yesterday</string>
+    <string name="history_earlier">Show earlier</string>
+    <string name="history_none">Nothing watched yet</string>
+    <string name="history_no_match">Nothing found</string>
+    <string name="history_no_match_text">Nothing in the last %1$s matches this search.</string>
+    <string name="history_now">Now</string>
+    <string name="kind_movies">Movies</string>
+    <string name="kind_series">Series</string>
+    <string name="kind_music">Music</string>
+    <string name="kind_books">Books</string>
+    <string name="kind_other">Other</string>
+</resources>

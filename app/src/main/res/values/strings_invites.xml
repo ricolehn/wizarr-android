@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="invites_open">
+        <item quantity="one">%d open</item>
+        <item quantity="other">%d open</item>
+    </plurals>
+    <string name="invites_none_open">None open</string>
+    <string name="invites_filter_open">Open</string>
+    <string name="invites_filter_used">Used</string>
+    <string name="invites_filter_expired">Expired</string>
+    <string name="invites_filter_all">All</string>
+    <string name="invites_none">Your first ticket</string>
+    <string name="invites_none_text">Create an invite and send it as a link, a QR code or a picture.</string>
+    <string name="invites_empty_open">No open invites</string>
+    <string name="invites_empty_used">No used invites</string>
+    <string name="invites_empty_expired">No expired invites</string>
+    <string name="invites_empty_text">There is nothing to show here right now.</string>
+    <string name="invites_choose">Choose an invite from the list</string>
+    <plurals name="invite_guests">
+        <item quantity="one">guest</item>
+        <item quantity="other">guests</item>
+    </plurals>
+    <string name="invite_no_end">Link has no end</string>
+    <string name="invite_expired">Expired %1$s</string>
+    <string name="invite_used">Used %1$s</string>
+    <string name="invite_places" tools:ignore="PluralsCandidate">%1$d of %2$d places taken</string>
+    <string name="invite_deleted">Invite deleted</string>
+    <string name="invite_share">Share link</string>
+    <string name="invite_copy">Copy link</string>
+    <string name="invite_picture">Share as a picture</string>
+    <string name="invite_picture_failed">The picture could not be saved. Is there room left on this phone?</string>
+    <string name="invite_again">Create a new one like this</string>
+    <string name="invite_delete">Delete invite</string>
+    <string name="invite_gone">This invite is gone</string>
+    <string name="invite_gone_text">It was deleted, here or on another device.</string>
+    <string name="invite_message">Here is your ticket for %1$s: %2$s</string>
+
+    <string name="invite_details">Details</string>
+    <string name="invite_servers">Servers</string>
+    <string name="invite_libraries">Libraries</string>
+    <string name="invite_note">Your note</string>
+    <string name="invite_created">Created</string>
+    <string name="invite_used_fact">Used</string>
+    <string name="invite_places_fact">Places</string>
+    <string name="invite_home_only">Only works at home</string>
+    <string name="invite_home_only_text">Guests outside your network cannot open this link. Tell the app the public address of your Wizarr.</string>
+    <string name="invite_set_address">Set address</string>
+
+    <string name="ticket_for">Ticket for</string>
+    <string name="ticket_invited">You’re invited</string>
+    <string name="ticket_until">Valid until</string>
+    <string name="ticket_access">Access</string>
+    <string name="ticket_admits">Admits</string>
+    <string name="ticket_no_end">No end</string>
+    <string name="ticket_everyone">Everyone</string>
+    <string name="ticket_used">Used</string>
+    <string name="ticket_expired">Expired</string>
+    <string name="ticket_qr">QR code of the invite</string>
+
+    <string name="form_name">Name of the guest</string>
+    <string name="form_message">Message for the guest</string>
+    <string name="form_note">Note for you</string>
+    <string name="form_note_help">Guests never see this.</string>
+    <string name="form_add_message">Message</string>
+    <string name="form_add_note">Note</string>
+    <string name="form_servers">Servers</string>
+    <string name="form_libraries">Libraries</string>
+    <string name="form_libraries_all">All libraries</string>
+    <string name="form_valid">Link works for</string>
+    <string name="form_forever">No end</string>
+    <string name="form_uses">Who can use it</string>
+    <string name="form_uses_once">One guest</string>
+    <string name="form_uses_several">Several</string>
+    <string name="form_uses_unlimited">Everyone</string>
+    <string name="form_people">Number of guests</string>
+    <string name="form_fewer">One guest less</string>
+    <string name="form_more">One guest more</string>
+    <string name="form_access">Access lasts</string>
+    <string name="form_access_text">Counted from the day the guest joins. Wizarr then deletes the account, unless its settings say otherwise.</string>
+    <string name="form_access_other">Other</string>
+    <string name="form_access_days">Days of access</string>
+    <string name="form_allowed">Allowed</string>
+    <string name="form_create">Create invite</string>
+    <string name="form_no_servers">No server yet</string>
+    <string name="form_no_servers_text">Add a media server in Wizarr first. Invites need a place to lead to.</string>
+    <string name="number_type">type a number</string>
+    <string name="number_range">From %1$s to %2$s</string>
+</resources>

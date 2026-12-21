@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Wizarr" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/canvas</item>
+        <item name="android:colorAccent">@color/logo_red</item>
+    </style>
+
+    <style name="Theme.Wizarr.Splash" parent="Theme.SplashScreen.IconBackground">
+        <item name="windowSplashScreenBackground">@color/canvas</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/logo_red</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Wizarr</item>
+    </style>
+
+    <style name="Theme.Wizarr.Splash.Light">
+        <item name="windowSplashScreenBackground">@color/canvas_light</item>
+    </style>
+    <style name="Theme.Wizarr.Splash.Dark">
+        <item name="windowSplashScreenBackground">@color/canvas_dark</item>
+    </style>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_text">Your server at a glance: people, open invites and what needs you</string>
+    <string name="widget_connect">Connect to your Wizarr</string>
+    <string name="widget_as_of">As of %1$s</string>
+    <string name="widget_invites">Open invites</string>
+</resources>

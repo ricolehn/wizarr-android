@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="span_week">7 Tage</string>
+    <string name="span_month">30 Tage</string>
+    <string name="span_quarter">3 Monate</string>
+    <string name="span_year">1 Jahr</string>
+    <string name="span_week_heading">Letzte 7 Tage</string>
+    <string name="span_month_heading">Letzte 30 Tage</string>
+    <string name="span_quarter_heading">Letzte 3 Monate</string>
+    <string name="span_year_heading">Letzte 12 Monate</string>
+    <string name="activity_watched_in">Spielzeit · %1$s</string>
+    <string name="activity_more">%1$s mehr als davor</string>
+    <string name="activity_less">%1$s weniger als davor</string>
+    <string name="activity_same">Etwa so viel wie davor</string>
+    <string name="activity_week">%1$s – %2$s</string>
+    <string name="activity_people">Personen</string>
+    <string name="activity_average">Pro Wiedergabe</string>
+    <string name="activity_chart">Spielzeit, %1$s. Am meisten: %2$s, %3$s.</string>
+    <string name="activity_chart_bar">%1$s: %2$s, %3$s</string>
+    <string name="activity_top_people">Wer am meisten schaut</string>
+    <string name="activity_top_titles">Am meisten gespielt</string>
+    <string name="activity_none">In dieser Zeit wurde nichts geschaut</string>
+    <string name="activity_none_text">Was auf deinen Servern läuft, erscheint hier kurz nach dem Start.</string>
+    <string name="activity_sign_in_text">Melde dich mit deinem Passwort an, um Titel für Titel zu sehen, was geschaut wurde.</string>
+    <string name="history">Verlauf</string>
+    <string name="history_search">Titel, Personen und Geräte suchen</string>
+    <string name="history_today">Heute</string>
+    <string name="history_yesterday">Gestern</string>
+    <string name="history_earlier">Frühere zeigen</string>
+    <string name="history_none">Noch nichts geschaut</string>
+    <string name="history_no_match">Nichts gefunden</string>
+    <string name="history_no_match_text">Nichts aus den letzten %1$s passt zu dieser Suche.</string>
+    <string name="history_now">Jetzt</string>
+    <string name="kind_movies">Filme</string>
+    <string name="kind_series">Serien</string>
+    <string name="kind_music">Musik</string>
+    <string name="kind_books">Bücher</string>
+    <string name="kind_other">Anderes</string>
+</resources>

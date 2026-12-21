@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connect_title">Your cinema, in your pocket</string>
+    <string name="connect_text">Invite people, look after their access and see what is playing on your Wizarr server.</string>
+    <string name="connect_address">Address of your Wizarr</string>
+    <string name="connect_address_hint">wizarr.example.com</string>
+    <string name="connect_continue">Continue</string>
+    <string name="connect_demo">Try it with demo data</string>
+    <string name="connect_privacy">Privacy policy</string>
+
+    <string name="connect_welcome">Welcome back</string>
+    <string name="connect_sign_in_text">Sign in with your administrator account.</string>
+    <string name="connect_key_text">Paste an API key. You can create one in Wizarr under Settings, API keys.</string>
+    <string name="connect_change">Change server</string>
+    <string name="connect_username">Username</string>
+    <string name="connect_password">Password</string>
+    <string name="connect_api_key">API key</string>
+    <string name="connect_sign_in">Sign in</string>
+    <string name="connect_use_key">Use an API key instead</string>
+    <string name="connect_use_password">Use your password instead</string>
+    <string name="connect_key_note">With a key only, the app cannot show what is playing now or change libraries. Wizarr offers these to signed-in administrators only.</string>
+
+    <string name="connect_bad_address">That is not an address</string>
+    <string name="connect_bad_address_text">Enter it the way you do in your browser, for example wizarr.example.com or 192.168.1.20:5690.</string>
+    <string name="connect_not_wizarr">No Wizarr here</string>
+    <string name="connect_not_wizarr_text">%1$s answers, but it is not Wizarr. Check the address and the port.</string>
+    <string name="connect_not_set_up">Wizarr is not set up yet</string>
+    <string name="connect_not_set_up_text">Open %1$s in your browser and finish the setup there. Then come back.</string>
+    <string name="connect_unencrypted">Not encrypted</string>
+    <string name="connect_unencrypted_text">%1$s only offers plain http over the internet. Others could read your password on the way.</string>
+    <string name="connect_unencrypted_action">Continue anyway</string>
+    <string name="connect_local">In your own network?</string>
+    <string name="connect_local_text">%1$s is a device in your network. Android asks you before an app may connect to it, and calls this “nearby devices”.</string>
+    <string name="connect_local_denied_text">Without this permission the app cannot reach %1$s.</string>
+    <string name="connect_local_final_text">Without this permission the app cannot reach %1$s. You can allow it in the Android settings of this app, under Permissions, Nearby devices.</string>
+
+    <string name="connect_wrong_password">Wrong username or password</string>
+    <string name="connect_wrong_password_text">Wizarr accepts ten attempts per minute.</string>
+    <string name="connect_wrong_key">This key does not work</string>
+    <string name="connect_wrong_key_text">Copy it again in full. Wizarr shows a key only once, right after it was created.</string>
+    <string name="connect_passkey">This account uses a passkey</string>
+    <string name="connect_passkey_text">Passkeys only work in the browser for now. Create an API key in Wizarr and sign in with that.</string>
+    <string name="connect_no_password">No password sign-in</string>
+    <string name="connect_no_password_text">This Wizarr leaves the sign-in to another service. Create an API key in Wizarr and use that here.</string>
+</resources>

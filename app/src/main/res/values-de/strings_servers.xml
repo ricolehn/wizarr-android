@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_none">Noch kein Server</string>
+    <string name="servers_none_text">Füge deinen Medienserver in Wizarr hinzu. Er erscheint gleich danach hier.</string>
+    <string name="servers_manage">Server in Wizarr verwalten</string>
+    <string name="servers_choose">Wähle einen Server aus der Liste</string>
+    <string name="server_gone">Diesen Server gibt es nicht mehr</string>
+    <string name="server_gone_text">Jemand hat ihn aus Wizarr entfernt.</string>
+    <string name="server_edit">In Wizarr bearbeiten</string>
+    <string name="server_offline">Wizarr erreicht diesen Server nicht</string>
+    <string name="server_offline_text">Niemand kann beitreten, bis er wieder da ist. Prüfe, ob er läuft.</string>
+    <string name="server_streams">Streams jetzt</string>
+    <string name="server_transcodes">Transkodiert</string>
+    <string name="server_accounts">Konten</string>
+    <string name="server_library_hidden">Nicht in Einladungen angeboten</string>
+    <string name="server_addresses">Adressen</string>
+    <string name="server_address_guests">Für Gäste</string>
+    <string name="server_address_wizarr">Von Wizarr genutzt</string>
+    <string name="server_defaults">Neuen Gästen erlaubt</string>
+    <string name="server_allowed">Ja</string>
+    <string name="server_not_allowed">Nein</string>
+</resources>

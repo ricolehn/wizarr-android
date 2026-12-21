@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_demo">Demo with made-up people</string>
+
+    <string name="now_playing">Now playing</string>
+    <string name="now_playing_none">Nobody is watching right now</string>
+    <string name="now_playing_unknown">Not known right now</string>
+    <string name="now_playing_paused">Paused</string>
+    <string name="now_playing_buffering">Loading</string>
+    <string name="play_direct">Direct</string>
+    <string name="play_remux">Remux</string>
+    <string name="play_transcode">Transcode</string>
+    <string name="now_playing_description">%1$s plays %2$s on %3$s, %4$s of %5$s</string>
+    <string name="now_playing_somebody">Somebody</string>
+
+    <string name="needs_you">Needs you</string>
+    <string name="needs_you_none">All clear</string>
+    <string name="needs_you_none_text">Nothing is waiting for you.</string>
+    <string name="needs_server_text">Cannot be reached</string>
+    <string name="needs_access_text">Access ends %1$s</string>
+    <string name="needs_access_done">Access until %1$s</string>
+    <string name="needs_invite_ending_text">Unused, ends %1$s</string>
+    <string name="needs_invite_unused_text">Expired %1$s</string>
+    <string name="needs_invite_deleted">Deleted</string>
+    <string name="needs_put_aside">Put aside</string>
+    <plurals name="needs_more">
+        <item quantity="one">Show %d more</item>
+        <item quantity="other">Show %d more</item>
+    </plurals>
+
+    <string name="stat_people">People</string>
+    <plurals name="stat_people_joined">
+        <item quantity="one">%d new this month</item>
+        <item quantity="other">%d new this month</item>
+    </plurals>
+    <string name="stat_people_steady">None new this month</string>
+    <string name="stat_invites">Open invites</string>
+    <plurals name="stat_invites_used">
+        <item quantity="one">%d used this month</item>
+        <item quantity="other">%d used this month</item>
+    </plurals>
+    <string name="stat_invites_none_used">None used this month</string>
+    <string name="stat_watch_time">Watch time</string>
+    <string name="stat_plays">Plays</string>
+    <string name="stat_last_days">Last 7 days</string>
+
+    <string name="servers">Servers</string>
+    <plurals name="server_people">
+        <item quantity="one">%d person</item>
+        <item quantity="other">%d people</item>
+    </plurals>
+    <string name="recently_joined">Recently joined</string>
+
+    <string name="live_off">Live view is off</string>
+    <string name="live_off_text">Sign in with your password to see who is watching and to change libraries.</string>
+    <string name="live_ended_text">Your sign-in has ended, as it does after a week without the app. Everything else keeps working.</string>
+    <string name="key_rejected">Signed out by the server</string>
+    <string name="key_rejected_text">The key of this app is no longer valid. Sign in again to go on.</string>
+</resources>

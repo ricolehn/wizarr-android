@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_demo">Demo mit erfundenen Personen</string>
+    <string name="now_playing">Läuft gerade</string>
+    <string name="now_playing_none">Gerade schaut niemand</string>
+    <string name="now_playing_unknown">Gerade nicht bekannt</string>
+    <string name="now_playing_paused">Pause</string>
+    <string name="now_playing_buffering">Lädt</string>
+    <string name="play_direct">Direkt</string>
+    <string name="play_remux">Remux</string>
+    <string name="play_transcode">Transkodiert</string>
+    <string name="now_playing_description">%1$s spielt %2$s auf %3$s, %4$s von %5$s</string>
+    <string name="now_playing_somebody">Jemand</string>
+    <string name="needs_you">Wartet auf dich</string>
+    <string name="needs_you_none">Alles erledigt</string>
+    <string name="needs_you_none_text">Es gibt nichts zu tun.</string>
+    <string name="needs_server_text">Nicht erreichbar</string>
+    <string name="needs_access_text">Zugang endet %1$s</string>
+    <string name="needs_access_done">Zugang bis %1$s</string>
+    <string name="needs_invite_ending_text">Unbenutzt, endet %1$s</string>
+    <string name="needs_invite_unused_text">Abgelaufen %1$s</string>
+    <string name="needs_invite_deleted">Gelöscht</string>
+    <string name="needs_put_aside">Ausgeblendet</string>
+    <plurals name="needs_more">
+        <item quantity="one">%d weitere zeigen</item>
+        <item quantity="other">%d weitere zeigen</item>
+    </plurals>
+    <string name="stat_people">Personen</string>
+    <plurals name="stat_people_joined">
+        <item quantity="one">%d neu diesen Monat</item>
+        <item quantity="other">%d neu diesen Monat</item>
+    </plurals>
+    <string name="stat_people_steady">Keine neuen im Monat</string>
+    <string name="stat_invites">Offene Einladungen</string>
+    <plurals name="stat_invites_used">
+        <item quantity="one">%d im Monat benutzt</item>
+        <item quantity="other">%d im Monat benutzt</item>
+    </plurals>
+    <string name="stat_invites_none_used">Keine im Monat benutzt</string>
+    <string name="stat_watch_time">Spielzeit</string>
+    <string name="stat_plays">Wiedergaben</string>
+    <string name="stat_last_days">Letzte 7 Tage</string>
+    <string name="servers">Server</string>
+    <plurals name="server_people">
+        <item quantity="one">%d Person</item>
+        <item quantity="other">%d Personen</item>
+    </plurals>
+    <string name="recently_joined">Neu dabei</string>
+    <string name="live_off">Live-Ansicht ist aus</string>
+    <string name="live_off_text">Melde dich mit deinem Passwort an, um zu sehen, wer gerade schaut, und um Bibliotheken zu ändern.</string>
+    <string name="live_ended_text">Deine Anmeldung ist abgelaufen, wie immer nach einer Woche ohne die App. Alles andere funktioniert weiter.</string>
+    <string name="key_rejected">Vom Server abgemeldet</string>
+    <string name="key_rejected_text">Der Schlüssel dieser App gilt nicht mehr. Melde dich neu an, um weiterzumachen.</string>
+</resources>

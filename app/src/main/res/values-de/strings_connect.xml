@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connect_title">Dein Kino für die Hosentasche</string>
+    <string name="connect_text">Lade Leute ein, kümmere dich um ihren Zugang und sieh, was auf deinem Wizarr-Server läuft.</string>
+    <string name="connect_address">Adresse deines Wizarr</string>
+    <string name="connect_address_hint">wizarr.example.com</string>
+    <string name="connect_continue">Weiter</string>
+    <string name="connect_demo">Mit Demodaten ausprobieren</string>
+    <string name="connect_privacy">Datenschutzerklärung</string>
+    <string name="connect_welcome">Willkommen zurück</string>
+    <string name="connect_sign_in_text">Melde dich mit deinem Administratorkonto an.</string>
+    <string name="connect_key_text">Füge einen API-Schlüssel ein. Du kannst ihn in Wizarr unter „Einstellungen“, „API-Schlüssel“ erstellen.</string>
+    <string name="connect_change">Server wechseln</string>
+    <string name="connect_username">Benutzername</string>
+    <string name="connect_password">Passwort</string>
+    <string name="connect_api_key">API-Schlüssel</string>
+    <string name="connect_sign_in">Anmelden</string>
+    <string name="connect_use_key">Stattdessen einen API-Schlüssel nutzen</string>
+    <string name="connect_use_password">Stattdessen das Passwort nutzen</string>
+    <string name="connect_key_note">Nur mit einem Schlüssel kann die App nicht zeigen, was gerade läuft, und keine Bibliotheken ändern. Das bietet Wizarr nur angemeldeten Administratoren an.</string>
+    <string name="connect_bad_address">Das ist keine Adresse</string>
+    <string name="connect_bad_address_text">Gib sie so ein wie in deinem Browser, zum Beispiel wizarr.example.com oder 192.168.1.20:5690.</string>
+    <string name="connect_not_wizarr">Hier ist kein Wizarr</string>
+    <string name="connect_not_wizarr_text">%1$s antwortet, aber es ist kein Wizarr. Prüfe die Adresse und den Port.</string>
+    <string name="connect_not_set_up">Wizarr ist noch nicht eingerichtet</string>
+    <string name="connect_not_set_up_text">Öffne %1$s in deinem Browser und schließe dort die Einrichtung ab. Komm danach wieder hierher.</string>
+    <string name="connect_unencrypted">Nicht verschlüsselt</string>
+    <string name="connect_unencrypted_text">%1$s bietet über das Internet nur einfaches http an. Andere könnten dein Passwort unterwegs mitlesen.</string>
+    <string name="connect_unencrypted_action">Trotzdem weiter</string>
+    <string name="connect_local">In deinem eigenen Netzwerk?</string>
+    <string name="connect_local_text">%1$s ist ein Gerät in deinem Netzwerk. Android fragt dich, bevor sich eine App damit verbinden darf, und nennt das „Geräte in der Nähe“.</string>
+    <string name="connect_local_denied_text">Ohne diese Berechtigung kann die App %1$s nicht erreichen.</string>
+    <string name="connect_local_final_text">Ohne diese Berechtigung kann die App %1$s nicht erreichen. Du kannst sie in den Android-Einstellungen dieser App erlauben, unter „Berechtigungen“, „Geräte in der Nähe“.</string>
+    <string name="connect_wrong_password">Benutzername oder Passwort falsch</string>
+    <string name="connect_wrong_password_text">Wizarr erlaubt zehn Versuche pro Minute.</string>
+    <string name="connect_wrong_key">Dieser Schlüssel funktioniert nicht</string>
+    <string name="connect_wrong_key_text">Kopiere ihn noch einmal vollständig. Wizarr zeigt einen Schlüssel nur einmal, direkt nach dem Erstellen.</string>
+    <string name="connect_passkey">Dieses Konto nutzt einen Passkey</string>
+    <string name="connect_passkey_text">Passkeys funktionieren vorerst nur im Browser. Erstelle in Wizarr einen API-Schlüssel und melde dich damit an.</string>
+    <string name="connect_no_password">Keine Anmeldung mit Passwort</string>
+    <string name="connect_no_password_text">Dieses Wizarr überlässt die Anmeldung einem anderen Dienst. Erstelle in Wizarr einen API-Schlüssel und nutze ihn hier.</string>
+</resources>

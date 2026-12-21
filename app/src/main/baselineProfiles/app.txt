@@ -1,0 +1,2 @@
+HSPLio/github/ricolehn/wizarr/**->**(**)**
+Lio/github/ricolehn/wizarr/**;

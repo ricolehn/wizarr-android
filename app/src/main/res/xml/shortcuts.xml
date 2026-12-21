@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@drawable/shortcut_activity"
+        android:shortcutId="activity"
+        android:shortcutLongLabel="@string/tab_activity"
+        android:shortcutShortLabel="@string/tab_activity">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.github.ricolehn.wizarr.MainActivity"
+            android:targetPackage="io.github.ricolehn.wizarr">
+            <extra
+                android:name="route"
+                android:value="{&quot;type&quot;:&quot;activity&quot;}" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:icon="@drawable/shortcut_people"
+        android:shortcutId="people"
+        android:shortcutLongLabel="@string/tab_people"
+        android:shortcutShortLabel="@string/tab_people">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.github.ricolehn.wizarr.MainActivity"
+            android:targetPackage="io.github.ricolehn.wizarr">
+            <extra
+                android:name="route"
+                android:value="{&quot;type&quot;:&quot;people&quot;}" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:icon="@drawable/shortcut_invite"
+        android:shortcutId="new-invite"
+        android:shortcutLongLabel="@string/new_invite"
+        android:shortcutShortLabel="@string/new_invite">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.github.ricolehn.wizarr.MainActivity"
+            android:targetPackage="io.github.ricolehn.wizarr">
+            <extra
+                android:name="route"
+                android:value="{&quot;type&quot;:&quot;new-invite&quot;}" />
+        </intent>
+    </shortcut>
+</shortcuts>

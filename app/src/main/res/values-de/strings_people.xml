@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="people_on_servers">
+        <item quantity="one">%1$d auf %2$d Server</item>
+        <item quantity="other">%1$d auf %2$d Servern</item>
+    </plurals>
+    <string name="people_search">Personen suchen</string>
+    <string name="people_clear_search">Suche leeren</string>
+    <string name="people_sort">Sortieren</string>
+    <string name="people_sort_name">Name</string>
+    <string name="people_sort_newest">Neueste zuerst</string>
+    <string name="people_sort_ending">Ende zuerst</string>
+    <string name="people_filter_ending">Endet bald</string>
+    <string name="people_filter_ended">Beendet</string>
+    <string name="people_filter_off">Deaktiviert</string>
+    <string name="people_none">Noch niemand da</string>
+    <string name="people_none_text">Verschicke eine Einladung. Wer sie annimmt, erscheint in dieser Liste.</string>
+    <string name="people_no_match">Niemand gefunden</string>
+    <string name="people_no_match_text">Niemand passt zu dieser Suche und diesen Filtern.</string>
+    <string name="people_reset_filters">Alle zeigen</string>
+    <string name="people_choose">Wähle jemanden aus der Liste</string>
+    <string name="person_ended">Beendet %1$s</string>
+    <string name="person_off">Deaktiviert</string>
+    <string name="person_no_end">Kein Enddatum</string>
+    <string name="person_gone">Nicht mehr hier</string>
+    <string name="person_gone_text">Diese Person hat kein Konto auf deinen Servern.</string>
+    <string name="person_status_active">Aktiv</string>
+    <string name="person_status_ending">Endet bald</string>
+    <string name="person_status_ended">Beendet</string>
+    <string name="person_status_off">Deaktiviert</string>
+    <string name="person_joined">Dabei seit %1$s</string>
+    <string name="access">Zugang</string>
+    <string name="access_until">Bis %1$s</string>
+    <string name="access_ended_on">Beendet am %1$s</string>
+    <string name="access_unlimited">Ohne Ende</string>
+    <string name="access_unlimited_text">Diese Person kann schauen, bis du es änderst.</string>
+    <string name="access_never">Kein Ende</string>
+    <string name="access_choose">Datum wählen</string>
+    <string name="access_set">Festlegen</string>
+    <plurals name="access_in_days">
+        <item quantity="one">In %d Tag</item>
+        <item quantity="other">In %d Tagen</item>
+    </plurals>
+    <plurals name="access_in_years">
+        <item quantity="one">In %d Jahr</item>
+        <item quantity="other">In %d Jahren</item>
+    </plurals>
+    <plurals name="access_add_years">
+        <item quantity="one">+%d Jahr</item>
+        <item quantity="other">+%d Jahre</item>
+    </plurals>
+    <string name="access_ends_note">Wenn der Zugang endet, löscht Wizarr das Konto, sofern in den Einstellungen nichts anderes steht.</string>
+    <string name="access_off">Deaktiviert</string>
+    <string name="access_off_text">Das Konto gibt es noch, aber niemand kann sich damit anmelden.</string>
+    <string name="access_turn_on">Wieder aktivieren</string>
+    <string name="accounts">Konten</string>
+    <string name="account_libraries">Bibliotheken</string>
+    <string name="account_libraries_all">Alle Bibliotheken</string>
+    <string name="account_libraries_none">Wähle mindestens eine Bibliothek</string>
+    <string name="account_libraries_save">Bibliotheken speichern</string>
+    <string name="account_permissions">Erlaubt</string>
+    <string name="permission_downloads">Downloads</string>
+    <string name="permission_live_tv">Live-TV</string>
+    <string name="permission_camera_upload">Kamera-Upload</string>
+    <string name="account_reset">Passwort zurücksetzen</string>
+    <string name="account_turn_off">Deaktivieren</string>
+    <string name="account_turn_on">Aktivieren</string>
+    <string name="account_needs_sign_in">Melde dich mit deinem Passwort an, um Bibliotheken und Berechtigungen zu sehen und zu ändern.</string>
+    <string name="account_expand">Konto aufklappen</string>
+    <string name="account_collapse">Konto zuklappen</string>
+    <string name="reset_title">Link für ein neues Passwort</string>
+    <string name="reset_text">Schicke diesen Link an %1$s. Er funktioniert einmal und endet %2$s.</string>
+    <string name="reset_text_open">Schicke diesen Link an %1$s. Er funktioniert einmal.</string>
+    <string name="reset_share">Link teilen</string>
+    <string name="person_month">Letzte 30 Tage</string>
+    <string name="person_month_none">In den letzten 30 Tagen nichts geschaut.</string>
+    <string name="person_recent">Zuletzt geschaut</string>
+    <plurals name="plays">
+        <item quantity="one">%d Wiedergabe</item>
+        <item quantity="other">%d Wiedergaben</item>
+    </plurals>
+    <string name="person_delete">Person löschen</string>
+    <string name="person_delete_title">%1$s löschen?</string>
+    <plurals name="person_delete_text">
+        <item quantity="one">Wizarr löscht das Konto auf %2$s. Das lässt sich nicht rückgängig machen.</item>
+        <item quantity="other">Wizarr löscht %1$d Konten, auf %2$s. Das lässt sich nicht rückgängig machen.</item>
+    </plurals>
+    <string name="person_deleted">%1$s ist gelöscht</string>
+</resources>

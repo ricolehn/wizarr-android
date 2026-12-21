@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="working">Einen Moment …</string>
+    <string name="done">Fertig</string>
+    <string name="back">Zurück</string>
+    <string name="close">Schließen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="delete">Löschen</string>
+    <string name="save">Speichern</string>
+    <string name="undo">Rückgängig</string>
+    <string name="retry">Noch einmal</string>
+    <string name="no_browser">Keine App auf diesem Gerät kann den Link öffnen.</string>
+    <string name="copy">Kopieren</string>
+    <string name="copied">Kopiert</string>
+    <string name="show_all">Alle zeigen</string>
+    <string name="show_password">Passwort zeigen</string>
+    <string name="hide_password">Passwort verbergen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="refreshing">Wird aktualisiert</string>
+    <string name="open">Öffnen</string>
+    <string name="sign_in">Anmelden</string>
+    <plurals name="add_days">
+        <item quantity="one">+%d Tag</item>
+        <item quantity="other">+%d Tage</item>
+    </plurals>
+    <string name="online">Online</string>
+    <string name="offline">Offline</string>
+    <string name="new_invite">Neue Einladung</string>
+    <string name="stale">Stand: %1$s</string>
+    <string name="tab_home">Start</string>
+    <string name="tab_people">Personen</string>
+    <string name="tab_invites">Einladungen</string>
+    <string name="tab_activity">Aktivität</string>
+    <plurals name="days_left">
+        <item quantity="one">noch %d Tag</item>
+        <item quantity="other">noch %d Tage</item>
+    </plurals>
+    <plurals name="hours_left">
+        <item quantity="one">noch %d Stunde</item>
+        <item quantity="other">noch %d Stunden</item>
+    </plurals>
+    <plurals name="minutes_left">
+        <item quantity="one">noch %d Minute</item>
+        <item quantity="other">noch %d Minuten</item>
+    </plurals>
+    <string name="moments_left">gleich vorbei</string>
+    <plurals name="in_days">
+        <item quantity="one">in %d Tag</item>
+        <item quantity="other">in %d Tagen</item>
+    </plurals>
+    <plurals name="in_hours">
+        <item quantity="one">in %d Stunde</item>
+        <item quantity="other">in %d Stunden</item>
+    </plurals>
+    <plurals name="in_minutes">
+        <item quantity="one">in %d Minute</item>
+        <item quantity="other">in %d Minuten</item>
+    </plurals>
+    <string name="in_a_moment">gleich</string>
+    <plurals name="days_ago">
+        <item quantity="one">vor %d Tag</item>
+        <item quantity="other">vor %d Tagen</item>
+    </plurals>
+    <plurals name="hours_ago">
+        <item quantity="one">vor %d Stunde</item>
+        <item quantity="other">vor %d Stunden</item>
+    </plurals>
+    <plurals name="minutes_ago">
+        <item quantity="one">vor %d Minute</item>
+        <item quantity="other">vor %d Minuten</item>
+    </plurals>
+    <string name="just_now">Gerade eben</string>
+    <string name="just_now_inside">gerade eben</string>
+    <plurals name="days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="one">%d Jahr</item>
+        <item quantity="other">%d Jahre</item>
+    </plurals>
+    <string name="duration_minutes">%d min</string>
+    <string name="duration_hours">%,d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="failure_offline">Keine Verbindung</string>
+    <string name="failure_offline_text">Dein Gerät konnte %1$s nicht erreichen. Prüfe deine Verbindung und versuche es noch einmal.</string>
+    <string name="failure_unknown_host_text">Es gibt keinen Server namens %1$s. Prüfe die Schreibweise oder deine Verbindung.</string>
+    <string name="failure_timeout">Keine Antwort</string>
+    <string name="failure_timeout_text">%1$s hat nicht rechtzeitig geantwortet. Vielleicht ist der Server ausgelastet oder ausgeschaltet.</string>
+    <string name="failure_certificate">Keine sichere Verbindung</string>
+    <string name="failure_certificate_text">Das Zertifikat von %1$s ließ sich nicht prüfen. Wenn du eine eigene Zertifizierungsstelle nutzt, installiere sie zuerst in den Android-Einstellungen.</string>
+    <string name="failure_local">Kein Zugriff auf dein Netzwerk</string>
+    <string name="failure_local_text">Android blockiert Verbindungen zu Geräten in deinem Netzwerk, bis du dieser App „Geräte in der Nähe“ erlaubst.</string>
+    <string name="local_allow">Zugriff erlauben</string>
+    <string name="local_settings">Einstellungen öffnen</string>
+    <string name="failure_key">API-Schlüssel nicht angenommen</string>
+    <string name="failure_session">Deine Anmeldung ist abgelaufen</string>
+    <string name="failure_session_text">Melde dich noch einmal mit deinem Passwort an und versuch es dann erneut.</string>
+    <string name="failure_key_text">Der Server kennt den Schlüssel dieser App nicht mehr. Melde dich neu an, um einen neuen zu bekommen.</string>
+    <string name="failure_not_found">Nicht mehr da</string>
+    <string name="failure_not_found_text">Vielleicht hat es inzwischen jemand entfernt.</string>
+    <string name="failure_busy">Einen Moment</string>
+    <string name="failure_busy_text">Der Server bittet um eine kurze Pause zwischen den Anfragen. Versuche es in einer Minute noch einmal.</string>
+    <string name="failure_refused">Der Server hat abgelehnt</string>
+    <string name="failure_refused_text">Einen Grund hat er nicht genannt.</string>
+    <string name="failure_unexpected">Unerwartete Antwort</string>
+    <string name="failure_unexpected_text">Die App versteht die Antwort von %1$s nicht. Vielleicht läuft dort eine ältere Version von Wizarr.</string>
+    <string name="your_server">dein Server</string>
+</resources>

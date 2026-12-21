@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="people_on_servers">
+        <item quantity="one">%1$d on %2$d server</item>
+        <item quantity="other">%1$d on %2$d servers</item>
+    </plurals>
+    <string name="people_search">Search people</string>
+    <string name="people_clear_search">Clear search</string>
+    <string name="people_sort">Sort</string>
+    <string name="people_sort_name">Name</string>
+    <string name="people_sort_newest">Newest first</string>
+    <string name="people_sort_ending">Ending first</string>
+    <string name="people_filter_ending">Ending soon</string>
+    <string name="people_filter_ended">Ended</string>
+    <string name="people_filter_off">Turned off</string>
+    <string name="people_none">Nobody here yet</string>
+    <string name="people_none_text">Send an invite, and whoever accepts it appears in this list.</string>
+    <string name="people_no_match">Nobody found</string>
+    <string name="people_no_match_text">No one matches this search and these filters.</string>
+    <string name="people_reset_filters">Show everyone</string>
+    <string name="people_choose">Choose somebody from the list</string>
+    <string name="person_ended">Ended %1$s</string>
+    <string name="person_off">Turned off</string>
+    <string name="person_no_end">No end date</string>
+    <string name="person_gone">Not here any more</string>
+    <string name="person_gone_text">This person has no account on your servers.</string>
+
+    <string name="person_status_active">Active</string>
+    <string name="person_status_ending">Ending soon</string>
+    <string name="person_status_ended">Ended</string>
+    <string name="person_status_off">Turned off</string>
+    <string name="person_joined">Joined %1$s</string>
+
+    <string name="access">Access</string>
+    <string name="access_until">Until %1$s</string>
+    <string name="access_ended_on">Ended on %1$s</string>
+    <string name="access_unlimited">Without an end</string>
+    <string name="access_unlimited_text">This person can watch until you change it.</string>
+    <string name="access_never">No end</string>
+    <string name="access_choose">Choose a date</string>
+    <string name="access_set">Set</string>
+    <plurals name="access_in_days">
+        <item quantity="one">In %d day</item>
+        <item quantity="other">In %d days</item>
+    </plurals>
+    <plurals name="access_in_years">
+        <item quantity="one">In %d year</item>
+        <item quantity="other">In %d years</item>
+    </plurals>
+    <plurals name="access_add_years">
+        <item quantity="one">+%d year</item>
+        <item quantity="other">+%d years</item>
+    </plurals>
+    <string name="access_ends_note">When access ends, Wizarr deletes the account, unless its settings say otherwise.</string>
+    <string name="access_off">Turned off</string>
+    <string name="access_off_text">The account is still there, but nobody can sign in with it.</string>
+    <string name="access_turn_on">Turn on again</string>
+
+    <string name="accounts">Accounts</string>
+    <string name="account_libraries">Libraries</string>
+    <string name="account_libraries_all">All libraries</string>
+    <string name="account_libraries_none">Choose at least one library</string>
+    <string name="account_libraries_save">Save libraries</string>
+    <string name="account_permissions">Allowed</string>
+    <string name="permission_downloads">Downloads</string>
+    <string name="permission_live_tv">Live TV</string>
+    <string name="permission_camera_upload">Camera upload</string>
+    <string name="account_reset">Reset password</string>
+    <string name="account_turn_off">Turn off</string>
+    <string name="account_turn_on">Turn on</string>
+    <string name="account_needs_sign_in">Sign in with your password to see and change libraries and permissions.</string>
+    <string name="account_expand">Show account</string>
+    <string name="account_collapse">Hide account</string>
+
+    <string name="reset_title">Link to a new password</string>
+    <string name="reset_text">Send this link to %1$s. It works once and ends %2$s.</string>
+    <string name="reset_text_open">Send this link to %1$s. It works once.</string>
+    <string name="reset_share">Share link</string>
+
+    <string name="person_month">Last 30 days</string>
+    <string name="person_month_none">Nothing watched in the last 30 days.</string>
+    <string name="person_recent">Recently watched</string>
+    <plurals name="plays">
+        <item quantity="one">%d play</item>
+        <item quantity="other">%d plays</item>
+    </plurals>
+
+    <string name="person_delete">Delete person</string>
+    <string name="person_delete_title">Delete %1$s?</string>
+    <plurals name="person_delete_text">
+        <item quantity="one">Wizarr deletes the account on %2$s. This cannot be undone.</item>
+        <item quantity="other">Wizarr deletes %1$d accounts, on %2$s. This cannot be undone.</item>
+    </plurals>
+    <string name="person_deleted">%1$s is deleted</string>
+</resources>
