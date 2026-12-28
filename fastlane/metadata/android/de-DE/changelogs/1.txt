@@ -1,0 +1,1 @@
+Die erste Version: Einladungen als Tickets, Personen und ihr Zugang, wer gerade schaut, Aktivität, Server, Widget und Mitteilungen.

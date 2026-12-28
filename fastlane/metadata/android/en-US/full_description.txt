@@ -1,0 +1,31 @@
+Manage your self-hosted Wizarr server from your phone: monitor active streams, create invites, and manage user access.
+
+Wizarr for Android is a native client for self-hosted Wizarr instances. Wizarr is open-source software for managing invitations and user access across Plex, Jellyfin, Emby, Audiobookshelf, and other media servers. You need your Wizarr server URL and an admin account (or try the built-in demo mode without a server).
+
+Home & Overview
+• Action items: offline servers, expiring accounts, and unused invites
+• Live playback status with media posters and user avatars
+• Weekly watch-time summary and home screen widget
+
+Invites
+• Create invites with custom expiry, access duration, and per-server library selection
+• Share invite links, QR codes, or rendered ticket images
+• Filter pending, used, and expired invites
+
+People
+• Unified user list grouped across all connected media servers
+• Extend expiry dates, toggle access/permissions, update libraries, send password reset links, or remove users
+• View recent watch history per user
+
+Activity
+• Playback charts by week, month, quarter, or year
+• Top users, most-played titles, and full watch history
+
+Privacy & Compatibility
+• Works with unchanged upstream Wizarr servers over HTTPS or local HTTP
+• Phone, tablet, and foldable layouts in English and German with light/dark themes
+• Local background polling for notifications (no push service required)
+• Optional biometric app lock
+• No ads, no analytics, no tracking — open source
+
+Independent community client, not affiliated with the Wizarr project. All media server trademarks belong to their respective owners.

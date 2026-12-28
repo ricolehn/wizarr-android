@@ -1,0 +1,4 @@
+- Verbesserte Animation der oberen Leiste und direktere Reaktion bei Seitenwechseln.
+- Poster und Benutzerbilder im Verlauf, bei den beliebtesten Titeln, in Personenlisten und Benachrichtigungen hinzugefügt.
+- Wischgesten, Diagramm-Interaktionen und Anzeigenamen aus Wizarr verbessert.
+- Automatische Wiederherstellung bei Netzwerkwechsel und Verbindungsunterbrechungen.

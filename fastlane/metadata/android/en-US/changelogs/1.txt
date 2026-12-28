@@ -1,0 +1,1 @@
+The first version: invites as tickets, people and their access, who is watching, activity, servers, widget and notifications.

@@ -1,0 +1,4 @@
+- Improved collapsing top bar animation and tap responsiveness during screen transitions.
+- Added poster and user avatar loading across history, top titles, people lists, and notifications.
+- Refined swipe-to-dismiss gestures, chart interactions, and display names from Wizarr.
+- Added automatic retry and recovery when network connectivity changes.
