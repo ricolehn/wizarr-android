@@ -1,0 +1,40 @@
+{
+ "api_keys": [
+  {
+   "id": 1,
+   "name": "Seed key",
+   "created_at": "2026-12-27T22:55:43.657432",
+   "last_used_at": "2026-12-28T01:13:21.808079",
+   "created_by": "<AdminAccount 1>"
+  },
+  {
+   "id": 2,
+   "name": "Wizarr for Android",
+   "created_at": "2026-12-27T22:56:26.774196",
+   "last_used_at": null,
+   "created_by": "<AdminAccount 1>"
+  },
+  {
+   "id": 3,
+   "name": "Contract test",
+   "created_at": "2026-12-27T23:21:23.554965",
+   "last_used_at": "2026-12-27T23:21:23.830708",
+   "created_by": "<AdminAccount 1>"
+  },
+  {
+   "id": 4,
+   "name": "Contract test 2",
+   "created_at": "2026-12-27T23:21:23.575684",
+   "last_used_at": null,
+   "created_by": "<AdminAccount 1>"
+  },
+  {
+   "id": 7,
+   "name": "Wizarr for Android (Android ATD built for x86_64)",
+   "created_at": "2026-12-28T00:40:25.229090",
+   "last_used_at": "2026-12-28T00:42:27.012934",
+   "created_by": "<AdminAccount 1>"
+  }
+ ],
+ "count": 5
+}

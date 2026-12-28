@@ -1,0 +1,574 @@
+<div id="person-page" class="space-y-6" data-people-url="/users">
+<div hidden
+hx-get="/user/1"
+hx-trigger="closeModal from:body"
+hx-target="#person-page"
+hx-select="#person-page"
+hx-swap="outerHTML"></div>
+<a href="#users"
+hx-get="/users"
+hx-target="#content"
+hx-swap="innerHTML scroll:#main:top"
+hx-push-url="#users"
+class="inline-flex min-h-11 items-center gap-2 rounded-control text-body font-medium text-fg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
+<span class="rtl:-scale-x-100"><svg></svg></span>
+People
+</a>
+<section class="relative isolate overflow-hidden rounded-sheet bg-surface p-5 shadow-card sm:p-8">
+<div class="absolute inset-0 -z-10 scale-110 bg-cover bg-center opacity-20 blur-2xl"
+style="background-image: url('/image-proxy?token=picture')"
+aria-hidden="true"></div>
+<div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+<span class="size-20 text-display grid shrink-0 place-items-center rounded-full bg-surface-3 font-bold text-fg"
+aria-hidden="true">O</span>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-1">
+<h1 class="truncate text-title font-bold text-fg">Olivia Hart</h1>
+<button type="button"
+class="btn btn-icon btn-ghost"
+aria-label="Edit nickname"
+title="Edit nickname"
+hx-get="/user/1/nickname" hx-target="#nickname-dialog-body" hx-swap="innerHTML"><svg></svg></button>
+</div>
+<p class="truncate text-body text-fg-muted">
+olivia · olivia@example.com
+</p>
+<div class="mt-3 flex flex-wrap gap-2">
+<span class="badge bg-success-soft text-success" >
+<span class="dot bg-success-dot" aria-hidden="true"></span>
+Active
+</span>
+<span class="badge bg-success-soft text-success">
+<span class="dot bg-success-dot" aria-hidden="true"></span>
+Watching The Last Lighthouse
+</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<button type="button"
+class="btn btn-secondary"
+hx-get="/users/1/reset-password-modal" hx-target="#reset-dialog-body" hx-swap="innerHTML">
+<svg></svg>
+<span>Reset password</span>
+</button>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+<div class="space-y-6 lg:col-span-2">
+<section aria-labelledby="recent-activity-title">
+<h2 id="recent-activity-title"
+class="mb-3 text-heading font-semibold text-fg">Recent activity</h2>
+<ul class="grid grid-cols-3 gap-3 sm:grid-cols-4 xl:grid-cols-6">
+<li class="min-w-0">
+<div class="aspect-[2/3] overflow-hidden rounded-card bg-surface-3">
+<img src="/image-proxy?token=picture"
+alt=""
+loading="lazy"
+class="size-full object-cover">
+</div>
+<p class="mt-2 truncate text-meta font-semibold text-fg">
+The Last Lighthouse
+</p>
+<p class="text-meta text-fg-muted">Dec 27, 2026, 10:55 PM</p>
+</li>
+<li class="min-w-0">
+<div class="aspect-[2/3] overflow-hidden rounded-card bg-surface-3">
+<img src="/image-proxy?token=picture"
+alt=""
+loading="lazy"
+class="size-full object-cover">
+</div>
+<p class="mt-2 truncate text-meta font-semibold text-fg">
+Glass Orchard
+</p>
+<p class="text-meta text-fg-muted">Dec 27, 2026, 9:27 PM</p>
+</li>
+<li class="min-w-0">
+<div class="aspect-[2/3] overflow-hidden rounded-card bg-surface-3">
+<img src="/image-proxy?token=picture"
+alt=""
+loading="lazy"
+class="size-full object-cover">
+</div>
+<p class="mt-2 truncate text-meta font-semibold text-fg">
+Midnight at the Orrery
+</p>
+<p class="text-meta text-fg-muted">Dec 27, 2026, 8:01 PM</p>
+</li>
+<li class="min-w-0">
+<div class="aspect-[2/3] overflow-hidden rounded-card bg-surface-3">
+<img src="/image-proxy?token=picture"
+alt=""
+loading="lazy"
+class="size-full object-cover">
+</div>
+<p class="mt-2 truncate text-meta font-semibold text-fg">
+Northbound · S1 E3
+</p>
+<p class="text-meta text-fg-muted">Dec 26, 2026, 9:41 PM</p>
+</li>
+<li class="min-w-0">
+<div class="aspect-[2/3] overflow-hidden rounded-card bg-surface-3">
+<img src="/image-proxy?token=picture"
+alt=""
+loading="lazy"
+class="size-full object-cover">
+</div>
+<p class="mt-2 truncate text-meta font-semibold text-fg">
+Midnight at the Orrery
+</p>
+<p class="text-meta text-fg-muted">Dec 26, 2026, 9:39 PM</p>
+</li>
+<li class="min-w-0">
+<div class="aspect-[2/3] overflow-hidden rounded-card bg-surface-3">
+<img src="/image-proxy?token=picture"
+alt=""
+loading="lazy"
+class="size-full object-cover">
+</div>
+<p class="mt-2 truncate text-meta font-semibold text-fg">
+Copper Season
+</p>
+<p class="text-meta text-fg-muted">Dec 21, 2026, 12:48 PM</p>
+</li>
+</ul>
+</section>
+<section aria-labelledby="accounts-title">
+<h2 id="accounts-title" class="mb-3 text-heading font-semibold text-fg">Account Details</h2>
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+<article class="card p-5" data-account-id="1">
+<header class="flex items-start gap-3">
+<span class="grid shrink-0 place-items-center size-10 rounded-control bg-jellyfin/15"
+aria-hidden="true">
+<img src="/static/img/svg-logos/jellyfin.svg?v=d4760be3970d"
+alt=""
+class="size-6">
+</span>
+<div class="min-w-0 flex-1">
+<h3 class="truncate text-body font-semibold text-fg">Northlight Cinema</h3>
+<p class="truncate text-meta text-fg-muted">olivia</p>
+</div>
+<span class="badge bg-success-soft text-success" >
+<span class="dot bg-success-dot" aria-hidden="true"></span>
+Active
+</span>
+</header>
+<div class="mt-4 divide-y divide-line">
+<form hx-post="/user/1/permissions"
+hx-trigger="change"
+hx-swap="none"
+data-permission-form>
+<input type="hidden" name="permission_type" value="allow_downloads">
+<div class="">
+<label for="allow_downloads_1"
+class="flex min-h-11 cursor-pointer items-center gap-3 text-body text-fg justify-between">
+<span>Allow Downloads</span>
+<input type="checkbox"
+role="switch"
+id="allow_downloads_1"
+name="enabled"
+value="true"
+class="switch"
+checked
+>
+</label>
+</div>
+</form>
+<form hx-post="/user/1/permissions"
+hx-trigger="change"
+hx-swap="none"
+data-permission-form>
+<input type="hidden" name="permission_type" value="allow_live_tv">
+<div class="">
+<label for="allow_live_tv_1"
+class="flex min-h-11 cursor-pointer items-center gap-3 text-body text-fg justify-between">
+<span>Allow Live TV</span>
+<input type="checkbox"
+role="switch"
+id="allow_live_tv_1"
+name="enabled"
+value="true"
+class="switch"
+checked
+>
+</label>
+</div>
+</form>
+</div>
+<div class="mt-4">
+<h4 class="label">Library Access</h4>
+<form id="library-form-1"
+class="flex flex-wrap gap-2"
+hx-post="/user/1/libraries"
+hx-trigger="change"
+hx-swap="none">
+<label for="library_1_4" class="chip">
+<input type="checkbox"
+id="library_1_4"
+name="library_ids[]"
+value="4"
+class="sr-only"
+checked>
+<span class="chip-tick"><svg></svg></span>
+Documentaries
+</label>
+<label for="library_1_3" class="chip">
+<input type="checkbox"
+id="library_1_3"
+name="library_ids[]"
+value="3"
+class="sr-only"
+checked>
+<span class="chip-tick"><svg></svg></span>
+Kids
+</label>
+<label for="library_1_1" class="chip">
+<input type="checkbox"
+id="library_1_1"
+name="library_ids[]"
+value="1"
+class="sr-only"
+checked>
+<span class="chip-tick"><svg></svg></span>
+Movies
+</label>
+<label for="library_1_5" class="chip">
+<input type="checkbox"
+id="library_1_5"
+name="library_ids[]"
+value="5"
+class="sr-only"
+checked>
+<span class="chip-tick"><svg></svg></span>
+Music
+</label>
+<label for="library_1_2" class="chip">
+<input type="checkbox"
+id="library_1_2"
+name="library_ids[]"
+value="2"
+class="sr-only"
+checked>
+<span class="chip-tick"><svg></svg></span>
+TV Shows
+</label>
+</form>
+<p class="mt-2 text-meta text-fg-muted">Click to toggle library access. Updates save automatically.</p>
+</div>
+</article>
+<article class="card p-5" data-account-id="13">
+<header class="flex items-start gap-3">
+<span class="grid shrink-0 place-items-center size-10 rounded-control bg-emby/15"
+aria-hidden="true">
+<img src="/static/img/svg-logos/emby.svg?v=bd0d8ffea5dd"
+alt=""
+class="size-6">
+</span>
+<div class="min-w-0 flex-1">
+<h3 class="truncate text-body font-semibold text-fg">Cabin</h3>
+<p class="truncate text-meta text-fg-muted">olivia</p>
+</div>
+<span class="badge bg-success-soft text-success" >
+<span class="dot bg-success-dot" aria-hidden="true"></span>
+Active
+</span>
+</header>
+<div class="mt-4 divide-y divide-line">
+<form hx-post="/user/13/permissions"
+hx-trigger="change"
+hx-swap="none"
+data-permission-form>
+<input type="hidden" name="permission_type" value="allow_downloads">
+<div class="">
+<label for="allow_downloads_13"
+class="flex min-h-11 cursor-pointer items-center gap-3 text-body text-fg justify-between">
+<span>Allow Downloads</span>
+<input type="checkbox"
+role="switch"
+id="allow_downloads_13"
+name="enabled"
+value="true"
+class="switch"
+checked
+>
+</label>
+</div>
+</form>
+<form hx-post="/user/13/permissions"
+hx-trigger="change"
+hx-swap="none"
+data-permission-form>
+<input type="hidden" name="permission_type" value="allow_live_tv">
+<div class="">
+<label for="allow_live_tv_13"
+class="flex min-h-11 cursor-pointer items-center gap-3 text-body text-fg justify-between">
+<span>Allow Live TV</span>
+<input type="checkbox"
+role="switch"
+id="allow_live_tv_13"
+name="enabled"
+value="true"
+class="switch"
+checked
+>
+</label>
+</div>
+</form>
+</div>
+<div class="mt-4">
+<h4 class="label">Library Access</h4>
+<form id="library-form-13"
+class="flex flex-wrap gap-2"
+hx-post="/user/13/libraries"
+hx-trigger="change"
+hx-swap="none">
+<label for="library_13_6" class="chip">
+<input type="checkbox"
+id="library_13_6"
+name="library_ids[]"
+value="6"
+class="sr-only"
+checked>
+<span class="chip-tick"><svg></svg></span>
+Films
+</label>
+<label for="library_13_7" class="chip">
+<input type="checkbox"
+id="library_13_7"
+name="library_ids[]"
+value="7"
+class="sr-only"
+checked>
+<span class="chip-tick"><svg></svg></span>
+Series
+</label>
+</form>
+<p class="mt-2 text-meta text-fg-muted">Click to toggle library access. Updates save automatically.</p>
+</div>
+</article>
+</div>
+</section>
+</div>
+<div class="space-y-6">
+<section class="card p-5 sm:p-6" >
+<header class="mb-4">
+<h2 class="text-heading font-semibold text-fg">Email</h2>
+</header>
+<form hx-post="/user/1"
+hx-swap="none">
+<label for="user_email" class="sr-only">Email</label>
+<div class="flex gap-2">
+<input id="user_email"
+name="email"
+type="email"
+value="olivia@example.com"
+placeholder="name@example.com"
+autocomplete="off"
+aria-describedby="user-email-help user-email-error"
+class="field min-w-0 flex-1">
+<button type="submit"
+class="btn btn-primary"
+>
+<span>Update</span>
+</button>
+</div>
+<p id="user-email-error"
+class="mt-2 text-meta font-medium text-danger"
+role="alert"></p>
+<p id="user-email-help" class="mt-1 text-meta text-fg-muted">
+Wizarr keeps this address for the Jellyfin, Emby and local accounts of this user. Wizarr does not send it to the media server.
+</p>
+</form>
+</section>
+<section class="card p-5 sm:p-6" >
+<header class="mb-4">
+<h2 class="text-heading font-semibold text-fg">Expiry Management</h2>
+</header>
+<div class="space-y-5">
+<form hx-post="/user/1"
+hx-swap="none"
+x-data="expiryForm">
+<p class="mb-2 text-meta font-semibold text-fg">Northlight Cinema</p>
+<p class="text-body text-fg-muted">
+Expires:
+<strong class="text-fg">Never</strong>
+</p>
+<div class="mt-3 flex flex-wrap gap-2">
+<button type="button" class="chip" @click="preset(7)">1 week</button>
+<button type="button" class="chip" @click="preset(30)">1 month</button>
+<button type="button" class="chip" @click="preset(null)">Never</button>
+</div>
+<div class="mt-3 flex items-end gap-2">
+<div class="min-w-0 flex-1">
+<label for="expires_1" class="label">
+Expiry date
+</label>
+<div class="relative">
+<input type="datetime-local"
+id="expires_1"
+name="expires"
+class="field"
+value=""
+x-ref="date">
+</div>
+</div>
+<button type="submit"
+class="btn btn-secondary"
+>
+<span>Update</span>
+</button>
+</div>
+</form>
+<form hx-post="/user/13"
+hx-swap="none"
+x-data="expiryForm">
+<p class="mb-2 text-meta font-semibold text-fg">Cabin</p>
+<p class="text-body text-fg-muted">
+Expires:
+<strong class="text-fg">Never</strong>
+</p>
+<div class="mt-3 flex flex-wrap gap-2">
+<button type="button" class="chip" @click="preset(7)">1 week</button>
+<button type="button" class="chip" @click="preset(30)">1 month</button>
+<button type="button" class="chip" @click="preset(null)">Never</button>
+</div>
+<div class="mt-3 flex items-end gap-2">
+<div class="min-w-0 flex-1">
+<label for="expires_13" class="label">
+Expiry date
+</label>
+<div class="relative">
+<input type="datetime-local"
+id="expires_13"
+name="expires"
+class="field"
+value=""
+x-ref="date">
+</div>
+</div>
+<button type="submit"
+class="btn btn-secondary"
+>
+<span>Update</span>
+</button>
+</div>
+</form>
+</div>
+</section>
+<section class="card p-5 sm:p-6" >
+<header class="mb-4">
+<h2 class="text-heading font-semibold text-fg">Notes</h2>
+</header>
+<form hx-post="/user/1"
+hx-swap="none"
+class="space-y-3">
+<label for="notes" class="sr-only">User notes</label>
+<textarea id="notes"
+name="notes"
+rows="4"
+placeholder="Add notes about this user..."
+class="field"></textarea>
+<div class="flex justify-end"><button type="submit"
+class="btn btn-secondary"
+>
+<span>Update Notes</span>
+</button></div>
+</form>
+</section>
+<section class="card p-5 sm:p-6" >
+<header class="mb-4">
+<h2 class="text-heading font-semibold text-fg">Invitation</h2>
+</header>
+<dl class="space-y-2 text-body">
+<div>
+<dt class="text-meta text-fg-muted">Invite Code</dt>
+<dd class="font-mono font-semibold text-fg">
+—
+</dd>
+</div>
+<div>
+<dt class="text-meta text-fg-muted">Joined</dt>
+<dd class="text-fg">
+Dec 27, 2026
+</dd>
+</div>
+</dl>
+</section>
+<button type="button"
+class="btn btn-danger w-full"
+hx-get="/users/1/delete-modal" hx-target="#delete-user-dialog-body" hx-swap="innerHTML">
+<svg></svg>
+<span>Delete</span>
+</button>
+</div>
+</div>
+<dialog id="nickname-dialog"
+class="ui-dialog sm:max-w-md"
+aria-labelledby="nickname-dialog-title"
+data-ui-dialog
+>
+<div class="flex items-start justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
+<div class="min-w-0">
+<h2 id="nickname-dialog-title" class="text-subtitle font-semibold text-fg">Edit nickname</h2>
+</div>
+<button type="button"
+class="btn btn-icon btn-ghost -me-2 -mt-2"
+aria-label="Close"
+data-dialog-close><svg></svg></button>
+</div>
+<div id="nickname-dialog-body" class="p-5 sm:p-6">
+</div>
+</dialog>
+<dialog id="reset-dialog"
+class="ui-dialog sm:max-w-lg"
+aria-labelledby="reset-dialog-title"
+data-ui-dialog
+>
+<div class="flex items-start justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
+<div class="min-w-0">
+<h2 id="reset-dialog-title" class="text-subtitle font-semibold text-fg">Reset password</h2>
+</div>
+<button type="button"
+class="btn btn-icon btn-ghost -me-2 -mt-2"
+aria-label="Close"
+data-dialog-close><svg></svg></button>
+</div>
+<div id="reset-dialog-body" class="p-5 sm:p-6">
+</div>
+</dialog>
+<dialog id="enable-dialog"
+class="ui-dialog sm:max-w-md"
+aria-labelledby="enable-dialog-title"
+data-ui-dialog
+>
+<div class="flex items-start justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
+<div class="min-w-0">
+<h2 id="enable-dialog-title" class="text-subtitle font-semibold text-fg">Enable account</h2>
+</div>
+<button type="button"
+class="btn btn-icon btn-ghost -me-2 -mt-2"
+aria-label="Close"
+data-dialog-close><svg></svg></button>
+</div>
+<div id="enable-dialog-body" class="p-5 sm:p-6">
+</div>
+</dialog>
+<dialog id="delete-user-dialog"
+class="ui-dialog sm:max-w-md"
+aria-labelledby="delete-user-dialog-title"
+data-ui-dialog
+>
+<div class="flex items-start justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
+<div class="min-w-0">
+<h2 id="delete-user-dialog-title" class="text-subtitle font-semibold text-fg">Remove user</h2>
+</div>
+<button type="button"
+class="btn btn-icon btn-ghost -me-2 -mt-2"
+aria-label="Close"
+data-dialog-close><svg></svg></button>
+</div>
+<div id="delete-user-dialog-body" class="p-5 sm:p-6">
+</div>
+</dialog>
+</div>

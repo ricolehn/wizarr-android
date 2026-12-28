@@ -1,0 +1,85 @@
+{
+ "libraries": [
+  {
+   "id": 1,
+   "name": "Movies",
+   "external_id": "e428383572425194bb4c5ef45afdadde",
+   "server_id": 1,
+   "server_name": "Northlight Cinema",
+   "enabled": true
+  },
+  {
+   "id": 2,
+   "name": "TV Shows",
+   "external_id": "55701d1b6af65a21a08403a53f8c2245",
+   "server_id": 1,
+   "server_name": "Northlight Cinema",
+   "enabled": true
+  },
+  {
+   "id": 3,
+   "name": "Kids",
+   "external_id": "670163c5eb925ec687520752636442fd",
+   "server_id": 1,
+   "server_name": "Northlight Cinema",
+   "enabled": true
+  },
+  {
+   "id": 4,
+   "name": "Documentaries",
+   "external_id": "789da24cb1c85e3586404f60ede9cd23",
+   "server_id": 1,
+   "server_name": "Northlight Cinema",
+   "enabled": true
+  },
+  {
+   "id": 5,
+   "name": "Music",
+   "external_id": "59820dc77360589f96b5e97b44bc037d",
+   "server_id": 1,
+   "server_name": "Northlight Cinema",
+   "enabled": true
+  },
+  {
+   "id": 6,
+   "name": "Films",
+   "external_id": "bb568ed4182953f78062b01df9fa4741",
+   "server_id": 2,
+   "server_name": "Cabin",
+   "enabled": true
+  },
+  {
+   "id": 7,
+   "name": "Series",
+   "external_id": "d667b193bf5f5eb791da7eab8f054705",
+   "server_id": 2,
+   "server_name": "Cabin",
+   "enabled": true
+  },
+  {
+   "id": 8,
+   "name": "Concerts",
+   "external_id": "0c4badece87c572482eb892c15cea761",
+   "server_id": 2,
+   "server_name": "Cabin",
+   "enabled": false
+  },
+  {
+   "id": 9,
+   "name": "Audiobooks",
+   "external_id": "bd4d293fc9005f74a3858b10de6d927d",
+   "server_id": 3,
+   "server_name": "Story Shelf",
+   "enabled": true
+  },
+  {
+   "id": 10,
+   "name": "Podcasts",
+   "external_id": "3e29c605adb95c62898eb8f3a35ee970",
+   "server_id": 3,
+   "server_name": "Story Shelf",
+   "enabled": true
+  }
+ ],
+ "count": 10
+}

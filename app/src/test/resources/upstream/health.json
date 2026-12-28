@@ -1,0 +1,47 @@
+{
+ "1": {
+  "content_stats": {},
+  "library_stats": {},
+  "server_id": 1,
+  "server_name": "Northlight Cinema",
+  "server_stats": {
+   "transcoding_sessions": 1,
+   "version": "10.11.6"
+  },
+  "server_type": "jellyfin",
+  "user_stats": {
+   "active_sessions": 3,
+   "total_users": 13
+  }
+ },
+ "2": {
+  "content_stats": {},
+  "library_stats": {},
+  "server_id": 2,
+  "server_name": "Cabin",
+  "server_stats": {
+   "transcoding_sessions": 1,
+   "version": "4.9.1.80"
+  },
+  "server_type": "emby",
+  "user_stats": {
+   "active_sessions": 1,
+   "total_users": 7
+  }
+ },
+ "3": {
+  "content_stats": {},
+  "library_stats": {},
+  "server_id": 3,
+  "server_name": "Story Shelf",
+  "server_stats": {
+   "transcoding_sessions": 0,
+   "version": "Unknown"
+  },
+  "server_type": "audiobookshelf",
+  "user_stats": {
+   "active_sessions": 0,
+   "total_users": 0
+  }
+ }
+}

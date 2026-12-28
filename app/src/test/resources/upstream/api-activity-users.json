@@ -1,0 +1,32 @@
+{
+ "start": "2026-11-28T01:13:21.823753+00:00",
+ "end": null,
+ "users": [
+  {
+   "username": "theo",
+   "session_count": 26,
+   "total_watch_time_seconds": 84661
+  },
+  {
+   "username": "olivia",
+   "session_count": 23,
+   "total_watch_time_seconds": 76709
+  },
+  {
+   "username": "lena",
+   "session_count": 16,
+   "total_watch_time_seconds": 45520
+  },
+  {
+   "username": "samir",
+   "session_count": 14,
+   "total_watch_time_seconds": 44664
+  },
+  {
+   "username": "hugo",
+   "session_count": 11,
+   "total_watch_time_seconds": 38755
+  }
+ ],
+ "count": 5
+}

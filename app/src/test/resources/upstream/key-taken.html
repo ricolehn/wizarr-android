@@ -1,0 +1,39 @@
+<form action="/settings/api-keys/create"
+method="post"
+class="space-y-4"
+hx-post="/settings/api-keys/create" hx-target="#create-api-key-body" hx-swap="innerHTML">
+<input type="hidden" name="csrf_token" value="token-for-tests">
+<div class="">
+<label for="field-name" class="label">
+API Key Name
+<span class="text-danger" aria-hidden="true">*</span>
+</label>
+<div class="relative">
+<input type="text"
+id="field-name"
+name="name"
+class="field"
+value="Recording"
+placeholder="Enter a descriptive name for this API key"
+required
+aria-invalid="true"
+aria-describedby="field-name-help field-name-error"
+>
+</div>
+<p id="field-name-help" class="mt-1.5 text-meta text-fg-muted">Enter a descriptive name to help you identify this API key later.</p>
+<p id="field-name-error"
+class="mt-1.5 text-meta font-medium text-danger">API key with this name already exists.</p>
+</div>
+<div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+<button type="button"
+class="btn btn-secondary"
+data-dialog-close="">
+<span>Cancel</span>
+</button>
+<button type="submit"
+class="btn btn-primary"
+>
+<span>Create API Key</span>
+</button>
+</div>
+</form>

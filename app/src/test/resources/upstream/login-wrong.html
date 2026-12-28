@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="csrf-token" content="token-for-tests">
+<link rel="stylesheet"
+href="/static/css/main.css?v=7a74923f37e8" />
+<link rel="icon"
+type="image/x-icon"
+href="/static/favicon.ico?v=5457590f120d">
+<link rel="manifest"
+href="/static/manifest.json?v=c479c1047f2e">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style"
+content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wizarr">
+<meta name="HandheldFriendly" content="true" />
+<meta name="theme-color" content="#3b82f6">
+<link rel="apple-touch-icon"
+href="/static/img/pwa-icons/icon-152x152.png?v=375fc1f4830e">
+<link rel="apple-touch-icon"
+sizes="72x72"
+href="/static/img/pwa-icons/icon-72x72.png?v=f853ab1d5896">
+<link rel="apple-touch-icon"
+sizes="96x96"
+href="/static/img/pwa-icons/icon-96x96.png?v=b9963365425d">
+<link rel="apple-touch-icon"
+sizes="128x128"
+href="/static/img/pwa-icons/icon-128x128.png?v=9b770ee47a57">
+<link rel="apple-touch-icon"
+sizes="144x144"
+href="/static/img/pwa-icons/icon-144x144.png?v=f5b2c91424b2">
+<link rel="apple-touch-icon"
+sizes="152x152"
+href="/static/img/pwa-icons/icon-152x152.png?v=375fc1f4830e">
+<link rel="apple-touch-icon"
+sizes="192x192"
+href="/static/img/pwa-icons/icon-192x192.png?v=7b4c84295b1d">
+<link rel="apple-touch-icon"
+sizes="384x384"
+href="/static/img/pwa-icons/icon-384x384.png?v=d40f5ef58781">
+<link rel="apple-touch-icon"
+sizes="512x512"
+href="/static/img/pwa-icons/icon-512x512.png?v=829140c50442">
+<meta name="robots" content="noindex">
+<title>
+Login
+- Northlight</title>
+<meta property="og:title"
+content="
+" />
+<meta property="og:description"
+content="
+" />
+</head>
+<body class="bg-canvas"
+data-copy-manual="Please copy this link manually:">
+<div class="relative isolate min-h-dvh bg-canvas text-fg">
+<div aria-hidden="true"
+class="pointer-events-none absolute inset-x-0 top-0 h-[440px] overflow-hidden lg:fixed lg:inset-0 lg:h-auto"
+data-poster-wall="/cinema-posters">
+<div class="absolute -inset-x-[12%] -top-[6%] flex origin-[50%_30%] -rotate-8 scale-125 gap-3 sm:gap-4 lg:scale-110 motion-safe:animate-drift">
+<div class="flex w-1/4 shrink-0 flex-col gap-3 even:-translate-y-[18%] sm:w-1/6 sm:gap-4 lg:w-1/12">
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+</div>
+<div class="flex w-1/4 shrink-0 flex-col gap-3 even:-translate-y-[18%] sm:w-1/6 sm:gap-4 lg:w-1/12">
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+</div>
+<div class="flex w-1/4 shrink-0 flex-col gap-3 even:-translate-y-[18%] sm:w-1/6 sm:gap-4 lg:w-1/12">
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+</div>
+<div class="flex w-1/4 shrink-0 flex-col gap-3 even:-translate-y-[18%] sm:w-1/6 sm:gap-4 lg:w-1/12">
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+</div>
+<div class="hidden sm:flex w-1/4 shrink-0 flex-col gap-3 even:-translate-y-[18%] sm:w-1/6 sm:gap-4 lg:w-1/12">
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+</div>
+<div class="hidden sm:flex w-1/4 shrink-0 flex-col gap-3 even:-translate-y-[18%] sm:w-1/6 sm:gap-4 lg:w-1/12">
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+</div>
+<div class="hidden lg:flex w-1/4 shrink-0 flex-col gap-3 even:-translate-y-[18%] sm:w-1/6 sm:gap-4 lg:w-1/12">
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+</div>
+<div class="hidden lg:flex w-1/4 shrink-0 flex-col gap-3 even:-translate-y-[18%] sm:w-1/6 sm:gap-4 lg:w-1/12">
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+</div>
+<div class="hidden lg:flex w-1/4 shrink-0 flex-col gap-3 even:-translate-y-[18%] sm:w-1/6 sm:gap-4 lg:w-1/12">
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+</div>
+<div class="hidden lg:flex w-1/4 shrink-0 flex-col gap-3 even:-translate-y-[18%] sm:w-1/6 sm:gap-4 lg:w-1/12">
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+</div>
+<div class="hidden lg:flex w-1/4 shrink-0 flex-col gap-3 even:-translate-y-[18%] sm:w-1/6 sm:gap-4 lg:w-1/12">
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+</div>
+<div class="hidden lg:flex w-1/4 shrink-0 flex-col gap-3 even:-translate-y-[18%] sm:w-1/6 sm:gap-4 lg:w-1/12">
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+<span class="block aspect-[2/3] overflow-hidden rounded-lg bg-surface-3"
+data-poster></span>
+</div>
+</div>
+<div class="absolute inset-0 bg-linear-to-b from-canvas/30 via-canvas/75 to-canvas lg:hidden"></div>
+<div class="absolute inset-0 hidden bg-canvas/80 lg:block"></div>
+<div class="absolute inset-0 hidden bg-[radial-gradient(ellipse_at_center,var(--c-canvas)_0%,transparent_65%)] opacity-90 lg:block">
+</div>
+</div>
+<main class="relative flex min-h-dvh flex-col px-4 sm:px-6 lg:items-center lg:justify-center lg:py-14 pt-24 pb-8">
+<div class="mx-auto w-full max-w-[440px]">
+<section
+class="relative rounded-sheet bg-surface px-5 pt-14 pb-6 shadow-overlay sm:px-8 sm:pb-8">
+<div class="absolute inset-x-0 -top-9 mx-auto grid size-[72px] place-items-center rounded-sheet bg-surface shadow-overlay">
+<img src="/static/wizarr-logo.png?v=829140c50442"
+alt="Wizarr"
+class="size-12">
+</div>
+<header class="text-center">
+<h1 class="text-title font-bold text-balance text-fg">
+Login
+</h1>
+<p class="mt-1.5 text-body text-fg-muted">This is the administrator login page.</p>
+</header>
+<div class="mt-5">
+<div role="alert"
+class="flex gap-3 rounded-card p-4 text-fg bg-danger-soft"
+>
+<span class="shrink-0 text-danger"><svg></svg></span>
+<div class="min-w-0 flex-1 text-body">
+<p>Invalid username or password</p>
+</div>
+</div></div>
+<form class="mt-6 space-y-4"
+action="/login"
+method="post">
+<input type="hidden" name="csrf_token" value="token-for-tests">
+<input type="hidden" name="auth_method" value="local">
+<div class="">
+<label for="username" class="label">
+Username
+<span class="text-danger" aria-hidden="true">*</span>
+</label>
+<div class="relative">
+<input type="text"
+id="username"
+name="username"
+class="field"
+autocomplete="username"
+required
+autocapitalize="none" spellcheck="false">
+</div>
+</div>
+<div class="">
+<label for="password" class="label">
+Password
+<span class="text-danger" aria-hidden="true">*</span>
+</label>
+<div class="relative">
+<input type="password"
+id="password"
+name="password"
+class="field pe-12"
+autocomplete="current-password"
+required
+>
+<button type="button"
+class="btn btn-icon btn-ghost absolute inset-y-0.5 end-0.5"
+data-password-toggle
+aria-controls="password"
+aria-pressed="false"
+aria-label="Show password">
+<span data-icon="show"><svg></svg></span>
+<span data-icon="hide" class="hidden"><svg></svg></span>
+</button>
+</div>
+</div>
+<div class="">
+<label for="remember"
+class="flex min-h-11 cursor-pointer items-center gap-3 text-body text-fg">
+<input type="checkbox"
+id="remember"
+name="remember"
+value="1"
+class="checkbox"
+>
+<span>Remember me</span>
+</label>
+</div>
+<button type="submit"
+class="btn btn-primary w-full"
+id="password-login">
+<span>Sign in</span>
+</button>
+</form>
+</section>
+</div>
+</main>
+</div>
+<template id="inapp-escape-banner">
+<div id="wizarr-inapp-banner"
+role="region"
+aria-labelledby="inapp-escape-title"
+class="fixed inset-x-0 top-0 z-50 p-3 motion-safe:animate-rise">
+<div class="mx-auto flex max-w-xl items-start gap-3 rounded-card bg-surface p-4 text-fg shadow-overlay">
+<div class="min-w-0 flex-1">
+<p id="inapp-escape-title" class="text-body font-semibold">This page is open in an in-app browser</p>
+<p class="mt-1 text-meta text-fg-muted" data-platform="android">
+For the best result, open this page in your default browser.
+</p>
+<p class="mt-1 text-meta text-fg-muted" data-platform="ios">
+Tap the Safari icon or the Share button at the bottom of the screen, then select "Open in Safari".
+</p>
+<a href="#"
+class="btn btn-primary mt-3"
+data-platform="android" data-inapp-link="" target="_blank" rel="noopener">
+<svg></svg>
+<span>Open in browser</span>
+</a>
+</div>
+<button type="button"
+class="btn btn-icon btn-ghost -me-2 -mt-2"
+aria-label="Close"
+title="Close"
+data-inapp-close=""><svg></svg></button>
+</div>
+</div>
+</template>
+<dialog id="ui-confirm"
+class="ui-dialog sm:max-w-md"
+aria-labelledby="ui-confirm-message">
+<div class="p-5 sm:p-6">
+<p id="ui-confirm-message" class="text-heading font-semibold text-fg"></p>
+<div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+<button type="button"
+value="cancel"
+class="btn btn-secondary"
+data-dialog-close>Cancel</button>
+<button type="button"
+value="confirm"
+class="btn btn-primary"
+data-dialog-close
+data-confirm-button>Continue</button>
+</div>
+</div>
+</dialog>
+</body>
+</html>

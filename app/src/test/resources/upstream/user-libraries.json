@@ -1,0 +1,25 @@
+{
+ "accessible_libraries": [],
+ "libraries": [
+  {
+   "id": 4,
+   "name": "Documentaries"
+  },
+  {
+   "id": 3,
+   "name": "Kids"
+  },
+  {
+   "id": 1,
+   "name": "Movies"
+  },
+  {
+   "id": 5,
+   "name": "Music"
+  },
+  {
+   "id": 2,
+   "name": "TV Shows"
+  }
+ ]
+}

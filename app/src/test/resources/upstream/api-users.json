@@ -1,0 +1,185 @@
+{
+ "users": [
+  {
+   "id": 1,
+   "username": "olivia",
+   "email": "olivia@example.com",
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": null,
+   "created_at": "2026-11-24T22:55:43.573088"
+  },
+  {
+   "id": 2,
+   "username": "noah.b",
+   "email": "noah@example.com",
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": "2026-12-31T03:55:00",
+   "created_at": "2026-10-25T22:55:43.573088"
+  },
+  {
+   "id": 3,
+   "username": "mia-lin",
+   "email": "mia.lin@example.com",
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": null,
+   "created_at": "2026-09-25T22:55:43.573088"
+  },
+  {
+   "id": 4,
+   "username": "theo",
+   "email": "theo@example.com",
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": "2027-06-26T03:55:43.573088",
+   "created_at": "2026-08-26T22:55:43.573088"
+  },
+  {
+   "id": 5,
+   "username": "grandma-ruth",
+   "email": "ruth@example.com",
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": null,
+   "created_at": "2026-07-27T22:55:43.573088"
+  },
+  {
+   "id": 6,
+   "username": "kai",
+   "email": "kai@example.com",
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": "2027-01-03T03:55:43.573088",
+   "created_at": "2026-06-27T22:55:43.573088"
+  },
+  {
+   "id": 7,
+   "username": "sofia.m",
+   "email": "sofia@example.com",
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": "2027-02-11T03:55:43.573088",
+   "created_at": "2026-05-28T22:55:43.573088"
+  },
+  {
+   "id": 9,
+   "username": "lena",
+   "email": null,
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": "2027-01-18T03:55:43.573088",
+   "created_at": "2026-03-29T22:55:43.573088"
+  },
+  {
+   "id": 10,
+   "username": "marco",
+   "email": "marco@example.com",
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": null,
+   "created_at": "2026-02-27T22:55:43.573088"
+  },
+  {
+   "id": 11,
+   "username": "priya",
+   "email": "priya@example.com",
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": null,
+   "created_at": "2026-01-28T22:55:43.573088"
+  },
+  {
+   "id": 12,
+   "username": "samir",
+   "email": "samir@example.com",
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": "2027-03-28T03:55:43.573088",
+   "created_at": "2025-12-29T22:55:43.573088"
+  },
+  {
+   "id": 19,
+   "username": "admin",
+   "email": "empty",
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": null,
+   "created_at": "2026-12-27T22:55:55.577329"
+  },
+  {
+   "id": 21,
+   "username": "jonas",
+   "email": "empty",
+   "server": "Northlight Cinema",
+   "server_type": "jellyfin",
+   "expires": null,
+   "created_at": "2026-12-28T01:13:21.764483"
+  },
+  {
+   "id": 13,
+   "username": "olivia",
+   "email": "olivia@example.com",
+   "server": "Cabin",
+   "server_type": "emby",
+   "expires": null,
+   "created_at": "2026-11-24T22:55:43.573088"
+  },
+  {
+   "id": 14,
+   "username": "theo",
+   "email": "theo@example.com",
+   "server": "Cabin",
+   "server_type": "emby",
+   "expires": "2027-06-26T03:55:43.573088",
+   "created_at": "2026-10-25T22:55:43.573088"
+  },
+  {
+   "id": 15,
+   "username": "kai",
+   "email": "kai@example.com",
+   "server": "Cabin",
+   "server_type": "emby",
+   "expires": "2027-01-03T03:55:43.573088",
+   "created_at": "2026-09-25T22:55:43.573088"
+  },
+  {
+   "id": 16,
+   "username": "hugo",
+   "email": "hugo@example.com",
+   "server": "Cabin",
+   "server_type": "emby",
+   "expires": null,
+   "created_at": "2026-08-26T22:55:43.573088"
+  },
+  {
+   "id": 17,
+   "username": "yuki",
+   "email": "yuki@example.com",
+   "server": "Cabin",
+   "server_type": "emby",
+   "expires": null,
+   "created_at": "2026-07-27T22:55:43.573088"
+  },
+  {
+   "id": 18,
+   "username": "ben",
+   "email": "ben@example.com",
+   "server": "Cabin",
+   "server_type": "emby",
+   "expires": null,
+   "created_at": "2026-06-27T22:55:43.573088"
+  },
+  {
+   "id": 20,
+   "username": "emby-admin",
+   "email": "empty",
+   "server": "Cabin",
+   "server_type": "emby",
+   "expires": null,
+   "created_at": "2026-12-27T22:55:55.584430"
+  }
+ ],
+ "count": 20
+}
