@@ -3,6 +3,7 @@ package io.github.ricolehn.wizarr.data
 import io.github.ricolehn.wizarr.data.model.ListedPerson
 import io.github.ricolehn.wizarr.data.model.Permission
 import io.github.ricolehn.wizarr.data.model.Place
+import io.github.ricolehn.wizarr.data.model.PlayDetails
 import io.github.ricolehn.wizarr.data.model.PlayMethod
 import io.github.ricolehn.wizarr.data.model.PlayState
 import io.github.ricolehn.wizarr.data.model.ServerType
@@ -58,6 +59,26 @@ class WebPagesTest {
         assertEquals(PlayState.Paused, streams[2].state)
         assertEquals(ServerType.Emby, streams[3].serverType)
         assertEquals(emptyList<Any>(), WebPages.nowPlaying("<p>Nothing</p>", base, 0))
+    }
+
+    @Test
+    fun detailsOfTheStreams() {
+        val streams = WebPages.nowPlaying(upstream("now-playing.html"), base, readAt = 7)
+        with(streams[0]) {
+            assertEquals("jellyfin-session-0", session)
+            assertEquals("Northlight Cinema", server)
+            assertEquals(
+                PlayDetails("Jellyfin Android TV", device = "Living Room TV", quality = "4K HEVC SDR", video = "hevc", audio = "eac3", container = "mkv"),
+                details,
+            )
+        }
+        assertNull(streams[1].details.quality)
+        assertEquals("ts", streams[1].details.container)
+        assertEquals("92.4x", streams[1].details.speed)
+        val bare = WebPages.nowPlaying(upstream("now-playing.html").replace(Regex("(?s)<dl.*?</dl>"), ""), base, readAt = 7)
+        assertEquals(4, bare.size)
+        assertEquals(setOf(PlayDetails()), bare.map { it.details }.toSet())
+        assertNull(bare[0].server)
     }
 
     @Test

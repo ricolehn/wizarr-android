@@ -36,6 +36,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -97,6 +98,8 @@ class InterruptionTest {
             }
         }
 
+    private val play = Route.Play(runBlocking { DemoBackend(latency = 0L..0L, clock = { now }).history(7) }.first())
+
     private val places =
         listOf(
             Tab.People to null,
@@ -106,6 +109,7 @@ class InterruptionTest {
             Tab.Invites to Route.NewInvite(),
             Tab.Activity to null,
             Tab.Activity to Route.History(),
+            Tab.Activity to play,
         )
 
     @OptIn(ExperimentalRoborazziApi::class)
@@ -119,12 +123,13 @@ class InterruptionTest {
     }
 
     private fun Navigator.wander(random: Random) {
-        when (random.nextInt(6)) {
+        when (random.nextInt(7)) {
             0 -> back()
             1 -> select(Tab.entries.random(random))
             2 -> open(Route.Person(listOf("account:14", "hugo@example.com").random(random)))
             3 -> open(Route.NewInvite())
             4 -> open(Route.Invite(1))
+            5 -> open(listOf(Route.Playing("demo-0"), play).random(random))
             else -> open(listOf(Route.Settings, Route.Servers, Route.History()).random(random))
         }
     }
@@ -143,8 +148,11 @@ class InterruptionTest {
     private fun wander(seed: Int, dark: Boolean, still: Boolean = false) {
         open(dark, still)
 
-        navigator.jump(Tab.People, Route.Person("hugo@example.com"))
-        pause(800)
+        // Once a page has shown a picture large, the lists draw it from that copy too.
+        listOf(Route.Person("hugo@example.com"), Route.Playing("demo-0"), play).forEach {
+            navigator.jump(Tab.People, it)
+            pause(800)
+        }
         val before = places.map { picture(it, "$seed before") }
         assertEquals("Screens that differ", places.size, before.distinct().size)
         val random = Random(seed)

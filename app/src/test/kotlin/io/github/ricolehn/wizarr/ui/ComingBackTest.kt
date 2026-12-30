@@ -56,6 +56,10 @@ class ComingBackTest : AppStage() {
 
     @Test fun activityFromAnotherTab() = stays("activity-tab", { select(Tab.Activity) }, { select(Tab.People) }, { select(Tab.Activity) })
 
+    @Test fun historyFromAPlay() = stays("history", { jump(Tab.Activity, Route.History()) }, { open(latestPlay) }, { back() })
+
+    @Test fun play() = stays("play", { jump(Tab.Activity, latestPlay) }, { open(Route.Person("account:14")) }, { back() })
+
     @Test fun people() = stays("people", { select(Tab.People) }, { open(Route.Person("account:14")) }, { back() })
 
     @Test

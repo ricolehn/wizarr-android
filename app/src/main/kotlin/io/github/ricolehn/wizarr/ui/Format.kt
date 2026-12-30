@@ -30,6 +30,15 @@ class Format(private val resources: Resources, val zone: ZoneId = ZoneId.systemD
         return pattern(skeleton).format(day)
     }
 
+    fun day(day: LocalDate, now: Instant): String {
+        val today = now.atZone(zone).toLocalDate()
+        return when (day) {
+            today -> resources.getString(R.string.history_today)
+            today.minusDays(1) -> resources.getString(R.string.history_yesterday)
+            else -> pattern(if (day.year == today.year) "EEEEMMMMd" else "EEEEMMMMdyyyy").format(day)
+        }
+    }
+
     fun time(at: Instant): String =
         DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale).withZone(zone).format(at)
 

@@ -212,6 +212,20 @@ enum class PlayState { Playing, Paused, Buffering, Stopped }
 
 enum class PlayMethod { Direct, Remux, Transcode }
 
+@Serializable
+data class PlayDetails(
+    val app: String? = null,
+    val version: String? = null,
+    val device: String? = null,
+    val platform: String? = null,
+    val address: String? = null,
+    val quality: String? = null,
+    val video: String? = null,
+    val audio: String? = null,
+    val container: String? = null,
+    val speed: String? = null,
+)
+
 data class NowPlaying(
     val id: String,
     val title: String,
@@ -226,6 +240,10 @@ data class NowPlaying(
     val serverType: ServerType,
 
     val readAt: Long,
+
+    val session: String? = null,
+    val server: String? = null,
+    val details: PlayDetails = PlayDetails(),
 ) {
     fun positionAt(elapsedRealtime: Long): Long {
         val moved = if (state == PlayState.Playing) (elapsedRealtime - readAt).coerceAtLeast(0) else 0
@@ -287,13 +305,14 @@ enum class Permission(val id: String) {
     CameraUpload("allow_camera_upload"),
 }
 
+@Serializable
 data class WatchEvent(
     val id: Long,
     val title: String,
     val kind: MediaKind,
     val person: String,
-    val startedAt: Instant,
-    val watched: Duration?,
+    @Serializable(InstantSerializer::class) val startedAt: Instant,
+    @Serializable(DurationSerializer::class) val watched: Duration?,
     val device: String?,
     val active: Boolean,
 
@@ -302,6 +321,20 @@ data class WatchEvent(
 
     val accountId: Int? = null,
     val viewer: Viewer? = null,
-)
 
-data class Viewer(val serverId: Int, val userId: String)
+    val session: String? = null,
+    val serverId: Int? = null,
+    val method: PlayMethod? = null,
+    val details: PlayDetails = PlayDetails(),
+) {
+    fun among(streams: List<NowPlaying>): NowPlaying? =
+        if (!active || session == null) null else streams.firstOrNull { it.session == session && isAbout(it.title) }
+
+    private fun isAbout(playing: String): Boolean {
+        val there = Episode.of(playing) ?: return playing == counted
+        val here = Episode.of(title) ?: return there.show == counted
+        return there.show == here.show && there.season == here.season && there.number == here.number
+    }
+}
+
+@Serializable data class Viewer(val serverId: Int, val userId: String)

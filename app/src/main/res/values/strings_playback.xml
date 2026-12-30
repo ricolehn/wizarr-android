@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_ended">Ended</string>
+    <string name="playback_gone">Not playing any more</string>
+    <string name="playback_gone_text">This playback has ended.</string>
+    <string name="playback_left">%1$s left</string>
+    <string name="playback_ends">Ends at %1$s</string>
+    <string name="playback_started">Started</string>
+    <string name="playback_profile">Open profile</string>
+    <string name="playback_address">IP address</string>
+    <string name="playback_stream">Stream</string>
+    <string name="playback_direct_text">The player gets the original file.</string>
+    <string name="playback_remux_text">Repackaged for the player, the picture stays as it is.</string>
+    <string name="playback_transcode_text">The server converts it for the player.</string>
+    <string name="playback_quality">Quality</string>
+    <string name="playback_video">Video</string>
+    <string name="playback_audio">Audio</string>
+    <string name="playback_container">Container</string>
+    <string name="playback_speed">Transcoding speed</string>
+</resources>

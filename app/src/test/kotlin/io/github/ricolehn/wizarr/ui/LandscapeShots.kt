@@ -45,6 +45,8 @@ class LandscapeShots : AppStage() {
 
     @Test fun activity() = shot("activity") { jump(Tab.Activity) }
 
+    @Test fun playing() = shot("playing") { open(Route.Playing("demo-0")) }
+
     @Test
     fun servers() {
         shot("servers", alone = false) { open(Route.Settings); open(Route.Servers); open(Route.Server(1)) }

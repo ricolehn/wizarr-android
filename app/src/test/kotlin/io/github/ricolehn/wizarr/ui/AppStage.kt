@@ -27,6 +27,7 @@ import io.github.ricolehn.wizarr.ui.app.LocalGraph
 import io.github.ricolehn.wizarr.ui.app.LocalSettings
 import io.github.ricolehn.wizarr.ui.app.MainScreen
 import io.github.ricolehn.wizarr.ui.app.Navigator
+import io.github.ricolehn.wizarr.ui.app.Route
 import io.github.ricolehn.wizarr.ui.app.rememberNavigator
 import io.github.ricolehn.wizarr.ui.components.LocalSharedScope
 import java.lang.reflect.Proxy
@@ -38,6 +39,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.runBlocking
 import okhttp3.HttpUrl
 import org.junit.After
 import org.junit.Before
@@ -61,16 +63,22 @@ abstract class AppStage {
 
     protected val backend = DemoBackend(latency = latency, clock = { now })
 
+    protected open val session: WizarrSession
+        get() = backend
+
     protected open val address: HttpUrl?
         get() = null
 
     @Volatile protected var trouble: ApiFailure? = null
 
     protected val repository by lazy {
-        WizarrRepository(troubled(WizarrApi::class.java), troubled(WizarrSession::class.java), address, scope, clock = { now })
+        WizarrRepository(troubled(WizarrApi::class.java, backend), troubled(WizarrSession::class.java, session), address, scope, clock = { now })
     }
     protected lateinit var navigator: Navigator
     protected var settings by mutableStateOf(AppSettings())
+
+    protected val latestPlay
+        get() = Route.Play(runBlocking { backend.history(7) }.first())
 
     @Before
     fun phone() {
@@ -109,12 +117,12 @@ abstract class AppStage {
         if (settle) settle()
     }
 
-    private fun <T : Any> troubled(type: Class<T>): T {
+    private fun <T : Any> troubled(type: Class<T>, usual: T): T {
         val stand =
             Proxy.newProxyInstance(type.classLoader, arrayOf(type)) { _, method, args ->
                 val failure = trouble
                 val caller = args?.lastOrNull() as? Continuation<*>
-                if (failure == null || caller == null) return@newProxyInstance method.invoke(backend, *args.orEmpty())
+                if (failure == null || caller == null) return@newProxyInstance method.invoke(usual, *args.orEmpty())
                 caller.resumeWithException(failure)
                 COROUTINE_SUSPENDED
             }

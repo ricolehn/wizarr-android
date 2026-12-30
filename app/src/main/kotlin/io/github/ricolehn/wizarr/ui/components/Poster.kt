@@ -6,9 +6,12 @@ import android.util.LruCache
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -79,9 +82,11 @@ private fun Poster(sight: Sight, modifier: Modifier, contentDescription: String?
 
 @Composable
 fun TitlePoster(picture: Picture?, kind: MediaKind, modifier: Modifier = Modifier) {
-    val square = kind == MediaKind.Music || kind == MediaKind.Book
-    Poster(picture, modifier.size(40.dp, if (square) 40.dp else 60.dp), shape = RoundedCornerShape(8.dp), placeholder = kind.icon, iconSize = 20.dp)
+    Poster(picture, modifier.size(40.dp, if (kind.square) 40.dp else 60.dp), shape = RoundedCornerShape(8.dp), placeholder = kind.icon, iconSize = 20.dp)
 }
+
+val MediaKind.square: Boolean
+    get() = this == MediaKind.Music || this == MediaKind.Book
 
 @get:DrawableRes
 val MediaKind.icon: Int
@@ -142,6 +147,16 @@ internal fun glowOf(pixels: IntArray): Color? {
     val lift = 0.72f / max(r, max(g, max(b, 0.05f)))
     return Color((r * lift).coerceIn(0f, 1f), (g * lift).coerceIn(0f, 1f), (b * lift).coerceIn(0f, 1f))
 }
+
+@Composable
+fun AmbientGlow(color: Color?, scroll: ScrollState) =
+    AmbientGlow(
+        color,
+        Modifier.fillMaxWidth().height(480.dp).graphicsLayer {
+            translationY = -scroll.value * 0.6f
+            alpha = (1f - scroll.value / 480.dp.toPx()).coerceIn(0f, 1f)
+        },
+    )
 
 @Composable
 fun AmbientGlow(color: Color?, modifier: Modifier = Modifier) {

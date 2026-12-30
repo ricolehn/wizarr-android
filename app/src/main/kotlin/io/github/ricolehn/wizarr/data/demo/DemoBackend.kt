@@ -19,6 +19,7 @@ import io.github.ricolehn.wizarr.data.model.Permission
 import io.github.ricolehn.wizarr.data.model.PersonDetails
 import io.github.ricolehn.wizarr.data.model.Picture
 import io.github.ricolehn.wizarr.data.model.Place
+import io.github.ricolehn.wizarr.data.model.PlayDetails
 import io.github.ricolehn.wizarr.data.model.PlayMethod
 import io.github.ricolehn.wizarr.data.model.PlayState
 import io.github.ricolehn.wizarr.data.model.RecentTitle
@@ -362,7 +363,7 @@ class DemoBackend(
         answer()
         val now = elapsedRealtime()
         val since = now - startedRealtime
-        fun playing(index: Int, title: String?, person: String, device: String, state: PlayState, method: PlayMethod, from: Double, type: ServerType): NowPlaying {
+        fun playing(index: Int, title: String?, person: String, details: PlayDetails, state: PlayState, method: PlayMethod, from: Double, server: Server): NowPlaying {
             val film = films[index]
             val duration = film.minutes * 60_000L
             val moved = if (state == PlayState.Playing) since else 0
@@ -370,23 +371,34 @@ class DemoBackend(
                 id = "demo-$index",
                 title = title ?: film.title,
                 person = person,
-                device = device,
+                device = "${details.app} · ${details.device}",
                 state = state,
                 method = method,
                 positionMs = ((duration * from).toLong() + moved) % duration,
                 durationMs = duration,
                 poster = film.poster,
                 square = false,
-                serverType = type,
+                serverType = server.type,
                 readAt = now,
+                session = "demo-$index",
+                server = server.name,
+                details = details,
             )
         }
+        val (cinema, cabin) = servers
         return listOf(
-            playing(0, null, "olivia", "Jellyfin Android TV · Living Room TV", PlayState.Playing, PlayMethod.Direct, 0.38, ServerType.Jellyfin),
-            playing(3, "Ember & Ash · S2 E4", "kai", "Emby Web · Chrome", PlayState.Playing, PlayMethod.Transcode, 0.61, ServerType.Emby),
-            playing(2, null, "mia", "Swiftfin · iPad Pro", PlayState.Paused, PlayMethod.Remux, 0.73, ServerType.Jellyfin),
+            playing(0, null, "olivia", sent(PlayMethod.Direct, "Jellyfin Android TV", "Living Room TV"), PlayState.Playing, PlayMethod.Direct, 0.38, cinema),
+            playing(3, "Ember & Ash · S2 E4", "kai", sent(PlayMethod.Transcode, "Emby Web", "Chrome").copy(speed = "8.2x"), PlayState.Playing, PlayMethod.Transcode, 0.61, cabin),
+            playing(2, null, "mia", sent(PlayMethod.Remux, "Swiftfin", "iPad Pro"), PlayState.Paused, PlayMethod.Remux, 0.73, cinema),
         )
     }
+
+    private fun sent(method: PlayMethod, app: String, device: String): PlayDetails =
+        when (method) {
+            PlayMethod.Direct -> PlayDetails(app, device = device, quality = "4K HEVC HDR10", video = "hevc", audio = "eac3", container = "mkv")
+            PlayMethod.Remux -> PlayDetails(app, device = device, quality = "1080p HEVC SDR", video = "hevc", audio = "aac", container = "mp4")
+            PlayMethod.Transcode -> PlayDetails(app, device = device, video = "h264", audio = "aac", container = "ts")
+        }
 
     override suspend fun health(): Map<Int, ServerHealth> {
         answer()
@@ -447,6 +459,8 @@ class DemoBackend(
             .filter { days == 0 || it.at >= since }
             .sortedByDescending { it.at }
             .mapIndexed { i, view ->
+                val server = accounts.firstOrNull { it.username == view.person }?.let { person -> servers.firstOrNull { it.name == person.serverName } }
+                val method = METHODS[view.minutes % METHODS.size]
                 WatchEvent(
                     i.toLong(),
                     view.film.title,
@@ -457,6 +471,9 @@ class DemoBackend(
                     view.device,
                     active = false,
                     poster = view.film.poster,
+                    serverId = server?.id,
+                    method = method,
+                    details = sent(method, "${server?.type?.label ?: "Jellyfin"} ${APPS.getValue(view.device)}", view.device),
                 )
             }
     }
@@ -485,6 +502,10 @@ class DemoBackend(
 
         const val URL = "https://wizarr.example.com/"
         private const val ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+        private val METHODS = listOf(PlayMethod.Direct, PlayMethod.Direct, PlayMethod.Transcode, PlayMethod.Remux)
+
+        private val APPS = mapOf("Living Room TV" to "Android TV", "iPad Pro" to "iOS", "Pixel 9" to "Android", "Chrome" to "Web", "Fire TV Stick" to "Android TV")
 
         private val FACES = setOf("olivia", "mia", "theo", "grandma-ruth", "yuki", "lena", "hugo", "kai", "sofia.m")
 

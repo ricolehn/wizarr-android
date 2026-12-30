@@ -16,6 +16,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.navigation3.runtime.NavKey
 import io.github.ricolehn.wizarr.R
+import io.github.ricolehn.wizarr.data.model.WatchEvent
 import io.github.ricolehn.wizarr.data.net.WizarrJson
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -42,6 +43,10 @@ sealed interface Route : NavKey {
     @Serializable @SerialName("new-invite") data class NewInvite(val like: Int? = null) : Route
 
     @Serializable @SerialName("history") data class History(val search: String = "") : Route
+
+    @Serializable @SerialName("playing") data class Playing(val id: String) : Route
+
+    @Serializable @SerialName("play") data class Play(val event: WatchEvent) : Route
 
     @Serializable @SerialName("servers") data object Servers : Route
 
@@ -113,7 +118,7 @@ class Navigator(current: MutableState<Tab>, private val stacks: Map<Tab, Snapsho
             Route.Home, Route.People, Route.Invites, Route.Activity -> jump(Tab.entries.first { it.root == route })
             is Route.Person -> jump(Tab.People, route)
             is Route.Invite, is Route.NewInvite -> jump(Tab.Invites, route)
-            is Route.History -> jump(Tab.Activity, route)
+            is Route.History, is Route.Play -> jump(Tab.Activity, route)
             else -> jump(Tab.Home, route)
         }
     }

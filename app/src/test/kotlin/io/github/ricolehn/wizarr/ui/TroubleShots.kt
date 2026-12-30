@@ -64,6 +64,10 @@ class TroubleShots : AppStage() {
 
     @Test fun history() = first(timeout, "history", R.string.failure_timeout, R.string.retry) { jump(Tab.Activity, Route.History()) }
 
+    @Test fun playing() = first(timeout, "playing", R.string.failure_timeout, R.string.retry) { open(Route.Playing("demo-0")) }
+
+    @Test fun play() = first(timeout, "play", R.string.playback_started, R.string.stat_watch_time) { jump(Tab.Activity, latestPlay) }
+
     @Test fun servers() = first(timeout, "servers", R.string.failure_timeout, R.string.retry) { open(Route.Servers) }
 
     @Test fun apiKeys() = first(timeout, "keys", R.string.failure_timeout, R.string.retry) { open(Route.ApiKeys) }

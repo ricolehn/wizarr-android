@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_ended">Beendet</string>
+    <string name="playback_gone">Läuft nicht mehr</string>
+    <string name="playback_gone_text">Diese Wiedergabe ist beendet.</string>
+    <string name="playback_left">noch %1$s</string>
+    <string name="playback_ends">Endet um %1$s</string>
+    <string name="playback_started">Gestartet</string>
+    <string name="playback_profile">Profil öffnen</string>
+    <string name="playback_address">IP-Adresse</string>
+    <string name="playback_stream">Stream</string>
+    <string name="playback_direct_text">Das Gerät bekommt die Originaldatei.</string>
+    <string name="playback_remux_text">Für das Gerät neu verpackt, das Bild bleibt gleich.</string>
+    <string name="playback_transcode_text">Der Server wandelt den Titel für das Gerät um.</string>
+    <string name="playback_quality">Qualität</string>
+    <string name="playback_video">Video</string>
+    <string name="playback_audio">Audio</string>
+    <string name="playback_container">Container</string>
+    <string name="playback_speed">Umwandlungstempo</string>
+</resources>

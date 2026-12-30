@@ -46,6 +46,8 @@ import io.github.ricolehn.wizarr.data.repo.WizarrRepository
 import io.github.ricolehn.wizarr.ui.FailureNotice
 import io.github.ricolehn.wizarr.ui.app.LocalNavigator
 import io.github.ricolehn.wizarr.ui.app.LocalRepository
+import io.github.ricolehn.wizarr.ui.app.LocalRoute
+import io.github.ricolehn.wizarr.ui.app.LocalTab
 import io.github.ricolehn.wizarr.ui.app.Page
 import io.github.ricolehn.wizarr.ui.app.Route
 import io.github.ricolehn.wizarr.ui.app.and
@@ -69,10 +71,12 @@ import io.github.ricolehn.wizarr.ui.components.icon
 import io.github.ricolehn.wizarr.ui.components.itemMotion
 import io.github.ricolehn.wizarr.ui.components.largeText
 import io.github.ricolehn.wizarr.ui.components.softEnds
+import io.github.ricolehn.wizarr.ui.components.travels
 import io.github.ricolehn.wizarr.ui.connect.SignInAgainSheet
 import io.github.ricolehn.wizarr.ui.format
 import io.github.ricolehn.wizarr.ui.observe
 import io.github.ricolehn.wizarr.ui.people.rememberDirectory
+import io.github.ricolehn.wizarr.ui.playback.posterKey
 import io.github.ricolehn.wizarr.ui.rememberNow
 import io.github.ricolehn.wizarr.ui.theme.WizarrTheme
 import java.time.Instant
@@ -175,11 +179,7 @@ fun HistoryScreen(route: Route.History) {
                         days.forEach { (day, events) ->
                             stickyHeader("day:$day", "day") {
                                 Text(
-                                    when (day) {
-                                        now.atZone(format.zone).toLocalDate() -> stringResource(R.string.history_today)
-                                        now.atZone(format.zone).toLocalDate().minusDays(1) -> stringResource(R.string.history_yesterday)
-                                        else -> format.pattern(if (day.year == now.atZone(format.zone).year) "EEEEMMMMd" else "EEEEMMMMdyyyy").format(day)
-                                    },
+                                    format.day(day, now),
                                     Modifier.fillMaxWidth()
                                         .background(WizarrTheme.colors.canvas)
                                         .padding(top = 14.dp, bottom = 8.dp)
@@ -237,7 +237,6 @@ private val MediaKind.label: Int
 internal fun EventRow(event: WatchEvent, person: Person?, now: Instant, index: Int, count: Int, dated: Boolean, modifier: Modifier = Modifier) {
     val navigator = LocalNavigator.current
     val format = format
-    val open: (() -> Unit)? = person?.let { { navigator.open(Route.Person(it.key)) } }
     val name = person?.name ?: event.person
     GroupRow(
         event.title,
@@ -246,8 +245,8 @@ internal fun EventRow(event: WatchEvent, person: Person?, now: Instant, index: I
         modifier,
         text = listOfNotNull(name.ifBlank { null }, event.device).joinToString(" · "),
         textLeading = if (name.isBlank()) null else ({ Face(name, person?.photo) }),
-        onClick = open,
-        leading = { TitlePoster(event.poster, event.kind) },
+        onClick = { navigator.open(Route.Play(event)) },
+        leading = { TitlePoster(event.poster, event.kind, Modifier.travels(posterKey(LocalTab.current, LocalRoute.current, event.id))) },
         wide = true,
         trailing = {
             if (event.active) {

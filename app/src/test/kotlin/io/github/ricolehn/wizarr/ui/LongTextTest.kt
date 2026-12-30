@@ -72,6 +72,8 @@ class LongTextTest : AppStage() {
             "new" to { jump(Tab.Invites, Route.NewInvite()) },
             "activity" to { select(Tab.Activity) },
             "history" to { jump(Tab.Activity, Route.History()) },
+            "playing" to { open(Route.Playing("demo-3")) },
+            "play" to { jump(Tab.Activity, latestPlay) },
             "servers" to { open(Route.Servers) },
             "server" to { open(Route.Server(1)) },
             "settings" to { open(Route.Settings) },
@@ -98,6 +100,10 @@ class LongTextTest : AppStage() {
     @Test fun activityLarge() = check("activity", 2f)
     @Test fun history() = check("history", 1f)
     @Test fun historyLarge() = check("history", 2f)
+    @Test fun playing() = check("playing", 1f)
+    @Test fun playingLarge() = check("playing", 2f)
+    @Test fun play() = check("play", 1f)
+    @Test fun playLarge() = check("play", 2f)
     @Test fun servers() = check("servers", 1f)
     @Test fun serversLarge() = check("servers", 2f)
     @Test fun server() = check("server", 1f)

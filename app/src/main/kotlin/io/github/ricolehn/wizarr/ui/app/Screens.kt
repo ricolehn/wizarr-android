@@ -27,6 +27,8 @@ import io.github.ricolehn.wizarr.ui.invites.InvitesScreen
 import io.github.ricolehn.wizarr.ui.invites.NewInviteScreen
 import io.github.ricolehn.wizarr.ui.people.PeopleScreen
 import io.github.ricolehn.wizarr.ui.people.PersonScreen
+import io.github.ricolehn.wizarr.ui.playback.PlayScreen
+import io.github.ricolehn.wizarr.ui.playback.PlayingScreen
 import io.github.ricolehn.wizarr.ui.servers.ServerScreen
 import io.github.ricolehn.wizarr.ui.servers.ServersScreen
 import io.github.ricolehn.wizarr.ui.settings.AdminsScreen
@@ -86,6 +88,8 @@ private fun Screen(route: Route) {
         is Route.NewInvite -> NewInviteScreen(route)
         Route.Activity -> ActivityScreen()
         is Route.History -> HistoryScreen(route)
+        is Route.Playing -> PlayingScreen(route.id)
+        is Route.Play -> PlayScreen(route.event)
         Route.Servers -> ServersScreen()
         is Route.Server -> ServerScreen(route.id)
         Route.Settings -> SettingsScreen()

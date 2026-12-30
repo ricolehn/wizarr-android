@@ -7,6 +7,7 @@ import io.github.ricolehn.wizarr.data.model.Permission
 import io.github.ricolehn.wizarr.data.model.PersonDetails
 import io.github.ricolehn.wizarr.data.model.Picture
 import io.github.ricolehn.wizarr.data.model.Place
+import io.github.ricolehn.wizarr.data.model.PlayDetails
 import io.github.ricolehn.wizarr.data.model.PlayMethod
 import io.github.ricolehn.wizarr.data.model.PlayState
 import io.github.ricolehn.wizarr.data.model.RecentTitle
@@ -61,8 +62,10 @@ object WebPages {
             }
         val duration = card.attr("data-session-duration").toDoubleOrNull()?.toLong() ?: 0
         val square = image?.parent()?.hasClass("aspect-square") == true
+        val number = card.attr("data-session-id")
+        val details = card.select("dl dt").associate { it.text().trim() to it.nextElementSibling()?.text().known() }
         return NowPlaying(
-            id = card.attr("data-session-id"),
+            id = number,
             title = title,
             person = lines.getOrNull(0)?.ifEmpty { null },
             device = lines.getOrNull(1)?.ifEmpty { null },
@@ -86,6 +89,18 @@ object WebPages {
             square = square,
             serverType = ServerType.of(type),
             readAt = readAt,
+            session = number.ifEmpty { null },
+            server = details["Server"],
+            details =
+                PlayDetails(
+                    app = details["Client"],
+                    device = details["Device"],
+                    quality = details["Resolution"],
+                    video = details["Video Codec"],
+                    audio = details["Audio Codec"],
+                    container = details["Container"],
+                    speed = details["Transcoding Speed"],
+                ),
         )
     }
 
@@ -158,3 +173,7 @@ object PosterWall {
             .mapNotNull { base.resolve(it)?.toString() }
     }
 }
+
+private val Unknown = setOf("", "-", "none", "null", "unknown", "n/a")
+
+internal fun String?.known(): String? = this?.trim()?.takeUnless { it.lowercase() in Unknown }

@@ -42,6 +42,14 @@ class AccessibilityTest : AppStage() {
 
     @Test fun history() = check { jump(Tab.Activity, Route.History()) }
 
+    @Test fun playing() = check { open(Route.Playing("demo-0")) }
+
+    @Test fun playingLight() = check(dark = false) { open(Route.Playing("demo-3")) }
+
+    @Test fun play() = check { jump(Tab.Activity, latestPlay) }
+
+    @Test fun playLight() = check(dark = false) { jump(Tab.Activity, latestPlay) }
+
     @Test fun servers() = check { open(Route.Servers) }
 
     @Test fun server() = check { open(Route.Server(1)) }

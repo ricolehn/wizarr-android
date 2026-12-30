@@ -37,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -146,15 +145,7 @@ fun HomeScreen() {
             GlyphButton(R.drawable.ic_settings, stringResource(R.string.settings), { navigator.open(Route.Settings) })
         },
         fab = { NewInviteButton(expanded = fold.atEase) },
-        background = {
-            AmbientGlow(
-                glow,
-                Modifier.fillMaxWidth().height(480.dp).graphicsLayer {
-                    translationY = -scroll.value * 0.6f
-                    alpha = (1f - scroll.value / 480.dp.toPx()).coerceIn(0f, 1f)
-                },
-            )
-        },
+        background = { AmbientGlow(glow, scroll) },
         onRefresh = { repository.refreshAll() },
     ) { padding ->
         val failure = accounts.failure
@@ -331,7 +322,7 @@ private fun NowPlayingSection(list: LazyListState, entrance: Entrance, live: Wiz
                         rememberDirectory(),
                         list,
                         EDGE,
-                        onOpen = { navigator.open(Route.Person(it.key)) },
+                        onOpen = { navigator.open(Route.Playing(it.id)) },
                     )
             }
         }

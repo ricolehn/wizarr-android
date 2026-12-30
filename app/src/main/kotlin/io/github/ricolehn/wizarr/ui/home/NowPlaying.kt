@@ -56,6 +56,8 @@ import io.github.ricolehn.wizarr.data.model.NowPlaying
 import io.github.ricolehn.wizarr.data.model.Person
 import io.github.ricolehn.wizarr.data.model.PlayMethod
 import io.github.ricolehn.wizarr.data.model.PlayState
+import io.github.ricolehn.wizarr.ui.app.LocalRoute
+import io.github.ricolehn.wizarr.ui.app.LocalTab
 import io.github.ricolehn.wizarr.ui.components.Backdrop
 import io.github.ricolehn.wizarr.ui.components.CinemaCard
 import io.github.ricolehn.wizarr.ui.components.Face
@@ -67,8 +69,10 @@ import io.github.ricolehn.wizarr.ui.components.StatusPill
 import io.github.ricolehn.wizarr.ui.components.Tone
 import io.github.ricolehn.wizarr.ui.components.largeText
 import io.github.ricolehn.wizarr.ui.components.softEnds
+import io.github.ricolehn.wizarr.ui.components.travels
 import io.github.ricolehn.wizarr.ui.format
 import io.github.ricolehn.wizarr.ui.people.Directory
+import io.github.ricolehn.wizarr.ui.playback.posterKey
 import io.github.ricolehn.wizarr.ui.theme.LocalReducedMotion
 import io.github.ricolehn.wizarr.ui.theme.Motion
 import io.github.ricolehn.wizarr.ui.theme.TabularFigures
@@ -97,7 +101,7 @@ fun NowPlayingRow(
     people: Directory,
     state: LazyListState,
     edge: Dp,
-    onOpen: (Person) -> Unit,
+    onOpen: (NowPlaying) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
@@ -112,11 +116,10 @@ fun NowPlayingRow(
             flingBehavior = rememberSnapFlingBehavior(state, SnapPosition.Start),
         ) {
             items(sessions, key = { it.id }, contentType = { "session" }) { session ->
-                val person = people.named(session.person)
                 NowPlayingCard(
                     session,
-                    person,
-                    onClick = { person?.let(onOpen) },
+                    people.named(session.person),
+                    onClick = { onOpen(session) },
                     Modifier.width(card)
                         .animateItem(
                             fadeInSpec = Motion.enter(320),
@@ -132,14 +135,7 @@ fun NowPlayingRow(
 @Composable
 private fun NowPlayingCard(session: NowPlaying, viewer: Person?, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = WizarrTheme.colors
-    val time by
-        produceState(SystemClock.elapsedRealtime(), session) {
-            while (session.state == PlayState.Playing) {
-                delay(1000)
-                value = SystemClock.elapsedRealtime()
-            }
-        }
-    val position = session.positionAt(time)
+    val position = rememberPosition(session)
     val format = format
     val name = viewer?.name ?: session.person
     val person = name ?: stringResource(R.string.now_playing_somebody)
@@ -164,7 +160,7 @@ private fun NowPlayingCard(session: NowPlaying, viewer: Person?, onClick: () -> 
                     .background(Brush.horizontalGradient(listOf(veil.copy(alpha = if (colors.isDark) 0.62f else 0.8f), veil.copy(alpha = if (colors.isDark) 0.9f else 0.95f))))
             )
             Row(Modifier.padding(14.dp).clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Box {
+                Box(Modifier.travels(posterKey(LocalTab.current, LocalRoute.current, session.id))) {
                     Poster(
                         session.poster,
                         if (session.square) Modifier.size(100.dp) else Modifier.size(80.dp, 120.dp),
@@ -213,6 +209,18 @@ private fun NowPlayingCard(session: NowPlaying, viewer: Person?, onClick: () -> 
 }
 
 @Composable
+internal fun rememberPosition(session: NowPlaying): Long {
+    val time by
+        produceState(SystemClock.elapsedRealtime(), session) {
+            while (session.state == PlayState.Playing) {
+                delay(1000)
+                value = SystemClock.elapsedRealtime()
+            }
+        }
+    return session.positionAt(time)
+}
+
+@Composable
 private fun PlaybackPill(session: NowPlaying) {
     AnimatedContent(
         session.state to session.method,
@@ -230,7 +238,7 @@ private fun PlaybackPill(session: NowPlaying) {
 }
 
 @Composable
-private fun PlaybackProgress(position: Long, session: NowPlaying) {
+internal fun PlaybackProgress(position: Long, session: NowPlaying) {
     val still = LocalReducedMotion.current
     val progress by
         animateFloatAsState(

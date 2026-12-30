@@ -1,7 +1,10 @@
 package io.github.ricolehn.wizarr.data.model
 
 import java.time.Instant
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class Picture(
     val name: String,
     val places: List<Place>,
@@ -14,9 +17,7 @@ data class Picture(
 
     companion object {
 
-        private val EPISODE = Regex("""(.+?)(?: S\d{2,}E\d{2,}(?: - .*)?| · S\d+ E\d+)""")
-
-        fun showOf(title: String): String? = EPISODE.matchEntire(title)?.groupValues?.get(1)
+        fun showOf(title: String): String? = Episode.of(title)?.show
 
         fun nameOfShow(show: String) = "show|$show"
 
@@ -31,17 +32,20 @@ data class Picture(
     }
 }
 
+@Serializable
 sealed interface Place {
 
-    data class Kept(val name: String) : Place
+    @Serializable @SerialName("kept") data class Kept(val name: String) : Place
 
-    data class Web(val url: String, val standIn: Boolean = false) : Place
+    @Serializable @SerialName("web") data class Web(val url: String, val standIn: Boolean = false) : Place
 
-    data class OnServer(val serverId: Int, val path: String) : Place
+    @Serializable @SerialName("server") data class OnServer(val serverId: Int, val path: String) : Place
 
-    data class OnPage(val accountId: Int, val title: String, val since: Instant) : Place
+    @Serializable
+    @SerialName("page")
+    data class OnPage(val accountId: Int, val title: String, @Serializable(InstantSerializer::class) val since: Instant) : Place
 
-    data class InHistory(val title: String, val kind: MediaKind?, val days: Int) : Place
+    @Serializable @SerialName("history") data class InHistory(val title: String, val kind: MediaKind?, val days: Int) : Place
 
-    data class FaceOf(val accountId: Int) : Place
+    @Serializable @SerialName("face") data class FaceOf(val accountId: Int) : Place
 }

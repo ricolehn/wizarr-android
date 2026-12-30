@@ -3,14 +3,19 @@ package io.github.ricolehn.wizarr.data
 import io.github.ricolehn.wizarr.data.model.MediaKind
 import io.github.ricolehn.wizarr.data.model.Picture
 import io.github.ricolehn.wizarr.data.model.Place
+import io.github.ricolehn.wizarr.data.model.PlayDetails
+import io.github.ricolehn.wizarr.data.model.PlayMethod
 import io.github.ricolehn.wizarr.data.model.Viewer
 import io.github.ricolehn.wizarr.data.model.WatchEvent
 import io.github.ricolehn.wizarr.data.net.PlayDto
+import io.github.ricolehn.wizarr.data.net.WebPages
 import java.time.Instant
 import kotlin.system.measureTimeMillis
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -89,6 +94,54 @@ class HistoryTest {
 
         assertEquals(Place.OnServer(3, "/Items/9/Images/Primary?maxHeight=480&quality=90"), place("https://example.com/jellyfin/Items/9/Images/Primary?quality=90"))
         assertNull(place("http://komga/api/v1/series/9/thumbnail"))
+    }
+
+    @Test
+    fun howItWasPlayed() {
+        val play = read(upstream("history.json")).first { it.active }
+        assertEquals(PlayMethod.Remux, play.method)
+        assertEquals("jellyfin-session-2", play.session)
+        assertEquals(1, play.serverId)
+        assertEquals(
+            PlayDetails("Swiftfin", "1.0", "iPad Pro", null, "192.0.2.12", "1080p HEVC SDR", "hevc", "aac", "mp4"),
+            play.details.copy(platform = null),
+        )
+
+        fun method(vararg fields: Pair<String, String>) = play(*fields).method
+        assertEquals(PlayMethod.Direct, method("metadata" to """{"play_method": "DirectPlay"}"""))
+        assertEquals(PlayMethod.Remux, method("metadata" to """{"play_method": "DirectStream"}"""))
+        assertEquals(PlayMethod.Transcode, method("transcoding_info" to """{"is_transcoding": true, "direct_play": false}"""))
+        assertEquals(PlayMethod.Direct, method("transcoding_info" to """{"is_transcoding": false, "direct_play": true}"""))
+        assertEquals(PlayMethod.Remux, method("transcoding_info" to """{"is_transcoding": false, "direct_play": false}"""))
+        assertNull(method("transcoding_info" to "{}"))
+        assertNull(method("media_title" to "\"Glass Orchard\""))
+    }
+
+    @Test
+    fun oddDetails() {
+        val odd = listOf("null", "7", "true", "\"\"", "\"Unknown\"", "[]", "[1, {}]", "{}", """{"play_method": [], "video_codec": {"name": "hevc"}, "is_transcoding": 1}""")
+        for (value in odd) {
+            val play = play(*listOf("session_id", "ip_address", "platform", "player_version", "metadata", "transcoding_info").map { it to value }.toTypedArray())
+            assertNull("$value", play.method)
+            assertNull("$value", play.details.video)
+        }
+    }
+
+    @Test
+    fun theStreamOfAPlay() {
+        val streams = WebPages.nowPlaying(upstream("now-playing.html"), "https://example.com/".toHttpUrl(), readAt = 7)
+        val play = read(upstream("history.json")).first { it.active }
+        assertEquals("jellyfin-session-2", play.among(streams)?.session)
+        assertNull(play.copy(active = false).among(streams))
+        assertNull(play.copy(session = null).among(streams))
+        assertNull(play.among(emptyList()))
+        assertNull("the next film in the same session", play.copy(title = "Glass Orchard", counted = "Glass Orchard").among(streams))
+
+        fun episode(title: String) = play.copy(title = title, counted = "Harbor Nine")
+        fun stream(title: String) = listOf(streams.first().copy(title = title, session = play.session))
+        assertNotNull(episode("Harbor Nine · S2 E5").among(stream("Harbor Nine S02E05 - Low Tide")))
+        assertNull(episode("Harbor Nine · S2 E5").among(stream("Harbor Nine S02E06 - High Tide")))
+        assertNotNull("the server knows only the show", episode("Harbor Nine").among(stream("Harbor Nine S02E05 - Low Tide")))
     }
 
     @Test

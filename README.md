@@ -11,10 +11,10 @@ Works against an unchanged upstream Wizarr instance — no server-side plugin or
 
 ## Features
 
-- **Home:** active streams, quick stats for the past week, and an inbox for offline servers, expiring accounts, and unused invites.
+- **Home:** active streams, each with a live page (progress, viewer, device, server, stream details), quick stats for the past week, and an inbox for offline servers, expiring accounts, and unused invites.
 - **People:** unified user list across all connected media servers, expiry management, library/permission toggles, password reset links, and recent watch history.
 - **Invites:** create invites with live ticket preview, QR code, and link/image sharing.
-- **Activity:** playback charts, top users, top titles, and full watch history.
+- **Activity:** playback charts, top users, top titles, and full watch history with a page for every play.
 - **Servers & Settings:** server health status, API key management, notifications (periodic polling via WorkManager, no push server), biometric app lock, home screen widget, and theme options.
 - **Demo mode:** offline in-memory backend for trying out the app without a server.
 
@@ -79,7 +79,7 @@ app/src/main/kotlin/io/github/ricolehn/wizarr/
 │   ├── app/         navigation, scaffold, transitions
 │   ├── theme/       colors, typography, motion
 │   ├── components/  reusable Compose components
-│   └── ...          feature screens (home, people, invites, activity, servers, settings, connect, lock)
+│   └── ...          feature screens (home, people, invites, activity, playback, servers, settings, connect, lock)
 ├── watch/           WorkManager polling and local notifications
 └── widget/          Glance home screen widget
 ```
