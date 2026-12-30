@@ -23,7 +23,7 @@
     <string name="activity_none_text">Was auf deinen Servern läuft, erscheint hier kurz nach dem Start.</string>
     <string name="activity_sign_in_text">Melde dich mit deinem Passwort an, um Titel für Titel zu sehen, was geschaut wurde.</string>
     <string name="history">Verlauf</string>
-    <string name="history_search">Titel, Personen und Geräte suchen</string>
+    <string name="history_search">Titel, Person oder Gerät</string>
     <string name="history_today">Heute</string>
     <string name="history_yesterday">Gestern</string>
     <string name="history_earlier">Frühere zeigen</string>

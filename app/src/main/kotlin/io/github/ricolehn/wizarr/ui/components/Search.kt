@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.ricolehn.wizarr.R
 import io.github.ricolehn.wizarr.ui.theme.Motion
@@ -30,10 +31,11 @@ import io.github.ricolehn.wizarr.ui.theme.WizarrTheme
 fun SearchField(state: TextFieldState, label: String, modifier: Modifier = Modifier) {
     val colors = WizarrTheme.colors
     val focus = LocalFocusManager.current
+    val hint = MaterialTheme.typography.bodyLarge
     TextField(
         state,
         modifier.fillMaxWidth(),
-        placeholder = { Text(label, style = MaterialTheme.typography.bodyLarge) },
+        placeholder = { Text(label, style = hint, maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = shrinking(hint, 8f)) },
         leadingIcon = { Glyph(R.drawable.ic_search, size = 22.dp) },
         trailingIcon = {
             AnimatedVisibility(

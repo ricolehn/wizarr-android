@@ -24,7 +24,7 @@
     <string name="activity_sign_in_text">Sign in with your password to see what was watched, title by title.</string>
 
     <string name="history">History</string>
-    <string name="history_search">Search titles, people and devices</string>
+    <string name="history_search">Title, person or device</string>
     <string name="history_today">Today</string>
     <string name="history_yesterday">Yesterday</string>
     <string name="history_earlier">Show earlier</string>

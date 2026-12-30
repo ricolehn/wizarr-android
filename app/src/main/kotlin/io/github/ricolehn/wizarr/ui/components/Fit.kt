@@ -50,8 +50,8 @@ private val TextLayoutResult.tearsWord: Boolean
         }
     }
 
-fun shrinking(style: TextStyle): TextAutoSize =
-    TextAutoSize.StepBased(minFontSize = minOf(10f, style.fontSize.value).sp, maxFontSize = style.fontSize, stepSize = 0.5.sp)
+fun shrinking(style: TextStyle, smallest: Float = 10f): TextAutoSize =
+    TextAutoSize.StepBased(minFontSize = minOf(smallest, style.fontSize.value).sp, maxFontSize = style.fontSize, stepSize = 0.5.sp)
 
 @Composable
 fun fitting(text: String, style: TextStyle, room: Dp, apart: Boolean = false): TextStyle {
