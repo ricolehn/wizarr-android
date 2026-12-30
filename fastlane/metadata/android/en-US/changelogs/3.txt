@@ -1,0 +1,4 @@
+- Added a live page for active streams with progress, time left, device, server, and stream details.
+- Added a page for every history entry with start, watch time, device, server, and stream details.
+- Now playing cards and history entries open these pages, with the profile one tap away.
+- Fixed the history search hint wrapping onto a second line on small phones.

@@ -1,0 +1,4 @@
+- Live-Seite für laufende Wiedergaben mit Fortschritt, Restzeit, Gerät, Server und Stream-Details hinzugefügt.
+- Eigene Seite für jeden Eintrag im Verlauf mit Start, Spielzeit, Gerät, Server und Stream-Details hinzugefügt.
+- Laufende Wiedergaben und Verlaufseinträge öffnen jetzt diese Seiten, das Profil ist dort einen Tipp entfernt.
+- Suchhinweis im Verlauf bricht auf kleinen Smartphones nicht mehr in eine zweite Zeile um.
