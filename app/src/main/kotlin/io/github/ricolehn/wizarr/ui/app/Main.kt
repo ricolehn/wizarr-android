@@ -121,7 +121,7 @@ fun MainScreen(repository: WizarrRepository, server: String?, navigator: Navigat
     val listDetail = rememberListDetail(calculatePaneScaffoldDirective(window))
     val scenes = rememberSceneState(entries, listOf(listDetail, SinglePaneSceneStrategy()), onBack = navigator::back)
     val gesture = rememberNavigationEventState(scenes)
-    NavigationBackHandler(scenes, gesture, onBackCompleted = navigator::back)
+    SwipeRelay { NavigationBackHandler(scenes, gesture, onBackCompleted = navigator::back) }
 
     val shown = remember { Animatable(if (navigator.current.isRoot) 1f else 0f) }
     val before by rememberUpdatedState(scenes.previousScenes.lastOrNull())
@@ -132,7 +132,7 @@ fun MainScreen(repository: WizarrRepository, server: String?, navigator: Navigat
                 when {
                     navigator.current.isRoot -> 1f
 
-                    before?.entries?.any { it.metadata[ROOT] == true } == true -> swipe * 0.7f
+                    before?.entries?.any { it.metadata[ROOT] == true } == true -> swipe
                     else -> 0f
                 }
             }

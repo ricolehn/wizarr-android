@@ -11,14 +11,19 @@ import javax.imageio.ImageIO
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SwipeBackShots : AppStage() {
+    private val back
+        get() = rule.activity.onBackPressedDispatcher
+
+    private fun at(progress: Float) = BackEventCompat(progress * 800f, 900f, progress, BackEventCompat.EDGE_LEFT)
+
     private fun swipe(name: String, dark: Boolean, stays: Boolean = false, place: Navigator.() -> Unit) {
         open(dark, place = place)
         val top = navigator.current
-        val back = rule.activity.onBackPressedDispatcher
-        fun at(progress: Float) = BackEventCompat(progress * 800f, 900f, progress, BackEventCompat.EDGE_LEFT)
         rule.runOnUiThread { back.dispatchOnBackStarted(at(0f)) }
         rule.mainClock.advanceTimeByFrame()
         listOf(0.15f, 0.4f, 0.7f).forEach { progress ->
@@ -84,8 +89,6 @@ class SwipeBackShots : AppStage() {
             }
             return other.toFloat() / all
         }
-        val back = rule.activity.onBackPressedDispatcher
-        fun at(progress: Float) = BackEventCompat(progress * 800f, 900f, progress, BackEventCompat.EDGE_LEFT)
         rule.runOnUiThread { back.dispatchOnBackStarted(at(0f)) }
         rule.waitForIdle()
         listOf(0.1f, 0.3f, 0.6f).forEach { progress ->
@@ -101,6 +104,48 @@ class SwipeBackShots : AppStage() {
         }
     }
 
+    private fun takesItsTime(name: String, place: Navigator.() -> Unit) {
+        open(dark = false, place = place)
+        rule.runOnUiThread { back.dispatchOnBackStarted(at(0f)) }
+        for (step in 1..10) {
+            rule.waitForIdle()
+            rule.mainClock.advanceTimeByFrame()
+            rule.runOnUiThread { back.dispatchOnBackProgressed(at(step / 10f)) }
+        }
+        rule.waitForIdle()
+        rule.runOnUiThread { back.onBackPressed() }
+        repeat(6) { rule.mainClock.advanceTimeByFrame() }
+        val leaving = picture("far/$name")
+        settle()
+        val over = picture("far/$name-over")
+        val points = (0 until leaving.height * 4 / 5 step 3).flatMap { y -> (0 until leaving.width step 3).map { x -> x to y } }
+        val seen = points.count { (x, y) -> far(leaving.getRGB(x, y), over.getRGB(x, y)) }.toFloat() / points.size
+        assertTrue("only $seen of the page is left", seen > LEFT)
+    }
+
+    @Test fun newInviteTakesItsTime() = takesItsTime("new-invite") { open(Route.NewInvite()) }
+
+    @Test fun playTakesItsTime() = takesItsTime("play") { jump(Tab.Activity); open(Route.History()); open(latestPlay) }
+
+    @Test fun personTakesItsTime() = takesItsTime("person") { jump(Tab.People, Route.Person("noah@example.com")) }
+
+    @Test
+    fun atTheRootTheSystemTakesOver() {
+        open(dark = false)
+        fun ours() = rule.runOnUiThread { back.hasEnabledCallbacks() }
+        assertFalse("at the start", ours())
+        go { open(Route.Settings) }
+        settle()
+        assertTrue("on a page", ours())
+        rule.runOnUiThread { back.onBackPressed() }
+        settle()
+        assertEquals(Route.Home, navigator.current)
+        assertFalse("back at the start", ours())
+        go { select(Tab.People) }
+        settle()
+        assertTrue("on another tab", ours())
+    }
+
     private fun picture(name: String): BufferedImage {
         rule.shoot("swipe/$name")
         return ImageIO.read(File(folder, "swipe/$name.png"))
@@ -111,5 +156,7 @@ class SwipeBackShots : AppStage() {
     private companion object {
 
         const val SLIGHT = 0.05f
+
+        const val LEFT = 0.01f
     }
 }

@@ -100,7 +100,7 @@ internal fun LeavingCard(
     val solid = remember { Animatable(if (grows) 0f else 1f) }
     LaunchedEffect(leaves) {
         val longest = if (home == null) FADE_MILLIS else GLIDE_MILLIS
-        val left = if (leaving) (1f - passed) * millis else come * opening
+        val left = if (leaving) transition.totalDurationNanos / 1_000_000 - passed * millis else come * opening
         val time = if (leaves) left.toInt().coerceIn(1, longest) else longest
         if (home != null) launch { glide.animateTo(if (leaves) 1f else 0f, Motion.move(time)) }
         when {
