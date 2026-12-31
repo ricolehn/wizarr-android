@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
@@ -48,6 +50,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
+import io.github.ricolehn.wizarr.ui.components.shrinking
 import io.github.ricolehn.wizarr.ui.theme.Motion
 import io.github.ricolehn.wizarr.ui.theme.WizarrTheme
 
@@ -61,7 +64,7 @@ internal fun SmallBar(
 ) {
     SideEffect { fold.way = 0f }
     TopAppBar(
-        title = { Line(title, Modifier.semantics { heading() }) },
+        title = { Line(title, Modifier.semantics { heading() }, shrinking(LocalTextStyle.current)) },
         subtitle = {
             AnimatedVisibility(subtitle != null, enter = fadeIn(Motion.enter(200, 60)) + expandVertically(Motion.move(240)), exit = fadeOut(Motion.exit(100))) {
                 Line(subtitle.orEmpty())
@@ -196,7 +199,7 @@ private fun Modifier.edge(fold: Fold): Modifier {
 private fun Modifier.handle(fold: Fold): Modifier = scrollable(fold.scroll, Orientation.Vertical, reverseDirection = true)
 
 @Composable
-private fun Line(text: String, modifier: Modifier = Modifier) {
+private fun Line(text: String, modifier: Modifier = Modifier, autoSize: TextAutoSize? = null) {
     AnimatedContent(
         text,
         transitionSpec = {
@@ -206,6 +209,6 @@ private fun Line(text: String, modifier: Modifier = Modifier) {
         label = "line",
     ) {
 
-        Text(it, if (it.isEmpty()) Modifier.clearAndSetSemantics {} else modifier, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(it, if (it.isEmpty()) Modifier.clearAndSetSemantics {} else modifier, maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = autoSize)
     }
 }
