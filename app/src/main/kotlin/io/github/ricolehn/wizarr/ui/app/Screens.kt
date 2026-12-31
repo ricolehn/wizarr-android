@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavEntry
@@ -45,6 +46,8 @@ private val ServersList = list("servers") { Placeholder(R.drawable.ic_dns, strin
 private val ServersDetail = detail("servers")
 
 internal fun screen(tab: Tab, route: Route, stack: List<Route>, repository: WizarrRepository): NavEntry<Route> {
+    val under = stack.getOrNull(stack.indexOf(route) - 1)
+    val grows = route is Route.NewInvite && (under == Route.Home || under == Route.Invites)
     val metadata = buildMap {
         if (route.isRoot) put(ROOT, true)
         when (route) {
@@ -55,7 +58,7 @@ internal fun screen(tab: Tab, route: Route, stack: List<Route>, repository: Wiza
                 if (tab == Tab.Invites) putAll(InvitesDetail)
                 if (route.fresh) putAll(PrintsTicket)
             }
-            is Route.NewInvite -> putAll(GrowsFromButton)
+            is Route.NewInvite -> if (grows) putAll(GrowsFromButton)
             Route.Servers -> putAll(ServersList)
 
             is Route.Server -> if (Route.Servers in stack) putAll(ServersDetail)
@@ -71,8 +74,11 @@ internal fun screen(tab: Tab, route: Route, stack: List<Route>, repository: Wiza
             LocalSceneScope provides if (besideList) null else LocalNavAnimatedContentScope.current,
         ) {
             val scope = LocalNavAnimatedContentScope.current
-            if (besideList) Box(Modifier.takesTurns(scope)) { Screen(key) }
-            else LeavingCard(scope, { route !in stack }, shrinks = route is Route.NewInvite) { Screen(key) }
+            val navigator = LocalNavigator.current
+            val home = LocalButtonPlace.current.takeIf { grows }
+            val isCovered = { route !is Route.NewInvite && stack.last() is Route.NewInvite }
+            if (besideList) Box(Modifier.takesTurns(scope) { faded -> if (faded && !isCovered()) Rect.Zero else null }) { Screen(key) }
+            else LeavingCard(scope, { stack.last() == under || home == null && navigator.tab != tab }, isCovered, home) { Screen(key) }
         }
     }
 }

@@ -88,6 +88,18 @@ class TouchTest : AppStage() {
         settle()
     }
 
+    @Test
+    fun opensSomebodyWhileNewInviteIsStillShrinking() {
+        open()
+        val noah = place("Noah").let { Offset(it.left + 60f, it.center.y) }
+        go { open(Route.NewInvite()) }
+        settle()
+        go { back() }
+        pause(QUICK)
+        tap(noah)
+        assertTrue("${navigator.current}", navigator.current is Route.Person)
+    }
+
     @Test fun scrollsRightAfterGoingBack() = scrollsAfter(Tab.People, "ben", { back() }) { open(ben) }
 
     @Test fun scrollsRightAfterChangingTheTab() = scrollsAfter(Tab.Home, text(R.string.stat_watch_time), { select(Tab.Home) }) { select(Tab.People) }

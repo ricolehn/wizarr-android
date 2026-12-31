@@ -29,7 +29,6 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.maxLengthTrim
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -70,7 +69,6 @@ import io.github.ricolehn.wizarr.ui.app.LocalGraph
 import io.github.ricolehn.wizarr.ui.app.LocalNavigator
 import io.github.ricolehn.wizarr.ui.app.LocalRepository
 import io.github.ricolehn.wizarr.ui.app.LocalSettings
-import io.github.ricolehn.wizarr.ui.app.NEW_INVITE
 import io.github.ricolehn.wizarr.ui.app.Page
 import io.github.ricolehn.wizarr.ui.app.Route
 import io.github.ricolehn.wizarr.ui.app.and
@@ -86,7 +84,6 @@ import io.github.ricolehn.wizarr.ui.components.NumberDialog
 import io.github.ricolehn.wizarr.ui.components.Stepper
 import io.github.ricolehn.wizarr.ui.components.WizarrButton
 import io.github.ricolehn.wizarr.ui.components.WizarrField
-import io.github.ricolehn.wizarr.ui.components.morphs
 import io.github.ricolehn.wizarr.ui.components.rememberEntrance
 import io.github.ricolehn.wizarr.ui.components.rise
 import io.github.ricolehn.wizarr.ui.components.travels
@@ -153,10 +150,9 @@ fun NewInviteScreen(route: Route.NewInvite) {
     val close: @Composable () -> Unit = {
         GlyphButton(R.drawable.ic_close, stringResource(R.string.close), { navigator.backFrom(route) })
     }
-    val grown = Modifier.morphs(NEW_INVITE, shape = FloatingActionButtonDefaults.extendedFabShape, resize = scaleTicket())
     if (list.isNullOrEmpty()) {
         val scroll = rememberScrollState()
-        Page(title = stringResource(R.string.new_invite), fold = rememberFold(scroll), modifier = grown, navigation = close) { padding ->
+        Page(title = stringResource(R.string.new_invite), fold = rememberFold(scroll), navigation = close) { padding ->
             Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(padding), verticalArrangement = Arrangement.Center) {
                 when {
                     list != null ->
@@ -170,12 +166,12 @@ fun NewInviteScreen(route: Route.NewInvite) {
             }
         }
     } else {
-        InviteForm(route, list, grown, close)
+        InviteForm(route, list, close)
     }
 }
 
 @Composable
-private fun InviteForm(route: Route.NewInvite, servers: List<Server>, modifier: Modifier, close: @Composable () -> Unit) {
+private fun InviteForm(route: Route.NewInvite, servers: List<Server>, close: @Composable () -> Unit) {
     val repository = LocalRepository.current
     val navigator = LocalNavigator.current
     val graph = LocalGraph.current
@@ -244,7 +240,7 @@ private fun InviteForm(route: Route.NewInvite, servers: List<Server>, modifier: 
         )
     }
     val entrance = rememberEntrance()
-    BoxWithConstraints(modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
 
         val wide = maxWidth >= 760.dp
         val scroll = rememberScrollState()

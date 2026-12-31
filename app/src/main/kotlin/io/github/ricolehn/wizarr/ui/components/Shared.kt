@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.BoundsTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SharedTransitionDefaults
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.SharedTransitionScope.ResizeMode
 import androidx.compose.animation.SharedTransitionScope.ResizeMode.Companion.scaleToBounds
@@ -35,6 +36,14 @@ val LocalSceneScope = staticCompositionLocalOf<AnimatedVisibilityScope?> { null 
 private val Travel = BoundsTransform { _, _ -> Motion.move(420) }
 
 private val Follow = BoundsTransform { _, _ -> tween(SWIPE_MILLIS, easing = CubicBezierEasing(0.35f, 0.35f, 0.4f, 1f)) }
+
+private val Stays =
+    object : SharedTransitionScope.SharedContentConfig {
+        override val SharedTransitionScope.SharedContentState.isEnabled
+            get() = false
+
+        override val shouldKeepEnabledForOngoingAnimation = false
+    }
 
 @Composable
 private fun rememberByFinger(scope: AnimatedVisibilityScope): Boolean {
@@ -75,18 +84,16 @@ fun Modifier.morphs(
 ): Modifier {
     val shared = LocalSharedScope.current
     if (shared == null || scope == null) return this
-    val byFinger = rememberByFinger(scope)
+    val stays = rememberByFinger(scope)
     return with(shared) {
-        val state = rememberSharedContentState(key)
+        val state = rememberSharedContentState(key, if (stays) Stays else SharedTransitionDefaults.SharedContentConfig)
         val clip = remember(shape) { OverlayClip(shape) }
-        val matched = state.isMatchFound
         this@morphs.sharedBounds(
             state,
             scope,
-
-            enter = if (!byFinger) enter else if (matched) fadeIn(tween(SWIPE_MILLIS / 3, SWIPE_MILLIS / 4)) else EnterTransition.None,
-            exit = if (!byFinger) exit else if (matched) fadeOut(tween(SWIPE_MILLIS / 3, SWIPE_MILLIS / 3)) else ExitTransition.None,
-            boundsTransform = if (byFinger) Follow else Travel,
+            enter = if (stays) EnterTransition.None else enter,
+            exit = if (stays) ExitTransition.None else exit,
+            boundsTransform = Travel,
             resizeMode = resize,
             clipInOverlayDuringTransition = clip,
         )

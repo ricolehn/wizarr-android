@@ -55,6 +55,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -151,6 +152,7 @@ fun MainScreen(repository: WizarrRepository, server: String?, navigator: Navigat
     val swiping = remember(gesture) { derivedStateOf { gesture.transitionState is NavigationEventTransitionState.InProgress } }
     CompositionLocalProvider(
         LocalSwipingBack provides swiping,
+        LocalButtonPlace provides remember { ButtonPlace() },
         LocalNavigator provides navigator,
         LocalPictures provides rememberPictures(repository.pictures),
         LocalMessages provides messages,
@@ -161,7 +163,7 @@ fun MainScreen(repository: WizarrRepository, server: String?, navigator: Navigat
             if (wide) TabRail(navigator, expanded = spacious, logo)
             Box(
                 Modifier.weight(1f)
-                    .then(if (wide) Modifier.consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Start)) else Modifier)
+                    .then(if (wide) Modifier.clipToBounds().consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Start)) else Modifier)
             ) {
                 NavDisplay(
                     scenes,
@@ -216,8 +218,8 @@ private fun Navigator.entries(provider: @Composable (Tab) -> (Route) -> NavEntry
 
 internal fun contentKey(tab: Tab, route: Route) = "${tab.name}:$route"
 
-private fun SceneScope.betweenTabs(): Boolean {
-    fun Scene<Route>.tab() = entries.last().contentKey.toString().substringBefore(':')
+private fun AnimatedContentTransitionScope<out Scene<*>>.betweenTabs(): Boolean {
+    fun Scene<*>.tab() = entries.last().contentKey.toString().substringBefore(':')
     return initialState.tab() != targetState.tab()
 }
 
@@ -236,11 +238,11 @@ private fun pop(): ContentTransform =
     fadeIn(Motion.enter(260, 40)) + slideInHorizontally(Motion.move(380)) { -it / 14 } togetherWith
         fadeOut(Motion.exit(140)) + slideOutHorizontally(Motion.move(380)) { it / 9 }
 
-private fun predictivePop(edge: Int): ContentTransform {
+private fun predictivePop(edge: Int, millis: Int = SWIPE_MILLIS): ContentTransform {
     val direction = if (edge == NavigationEvent.EDGE_RIGHT) -1 else 1
-    return slideInHorizontally(Motion.move(SWIPE_MILLIS)) { -direction * it / 16 } togetherWith
-        (scaleOut(Motion.move(SWIPE_MILLIS), 0.88f, TransformOrigin(if (direction > 0) 0.85f else 0.15f, 0.5f)) +
-            slideOutHorizontally(Motion.move(SWIPE_MILLIS)) { direction * it / 12 })
+    return slideInHorizontally(Motion.move(millis)) { -direction * it / 16 } togetherWith
+        (scaleOut(Motion.move(millis), 0.88f, TransformOrigin(if (direction > 0) 0.85f else 0.15f, 0.5f)) +
+            slideOutHorizontally(Motion.move(millis)) { direction * it / 12 })
 }
 
 @Composable
@@ -343,8 +345,8 @@ private fun TabRail(navigator: Navigator, expanded: Boolean, logo: Boolean) {
 
 internal val GrowsFromButton: Map<String, Any> =
     NavDisplay.transitionSpec { EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished } +
-        NavDisplay.popTransitionSpec { EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished } +
-        NavDisplay.predictivePopTransitionSpec { EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished }
+        NavDisplay.popTransitionSpec { if (betweenTabs()) null else EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished } +
+        NavDisplay.predictivePopTransitionSpec { edge -> predictivePop(edge, HOMING_MILLIS) }
 
 internal val PrintsTicket: Map<String, Any> =
     NavDisplay.transitionSpec { fadeIn(Motion.enter(280, 120)) togetherWith fadeOut(Motion.exit(FIRST_MOMENT)) }
