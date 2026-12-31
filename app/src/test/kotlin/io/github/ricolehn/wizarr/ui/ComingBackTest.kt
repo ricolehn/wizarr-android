@@ -76,7 +76,9 @@ class ComingBackTest : AppStage() {
 
     @Test fun servers() = stays("servers", { open(Route.Settings); open(Route.Servers) }, { open(Route.Server(1)) }, { back() })
 
-    @Test fun settings() = stays("settings", { open(Route.Settings) }, { open(Route.Licences) }, { back() })
+    @Test fun settings() = stays("settings", { open(Route.Settings) }, { open(Route.About) }, { back() })
+
+    @Test fun about() = stays("about", { open(Route.Settings); open(Route.About) }, { open(Route.Licences) }, { back() })
 
     @Test
     fun theFirstTimeThereIsAnEntrance() {

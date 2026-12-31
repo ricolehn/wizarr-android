@@ -12,11 +12,19 @@ import io.github.ricolehn.wizarr.R
 import io.github.ricolehn.wizarr.data.net.ApiFailure
 import io.github.ricolehn.wizarr.ui.app.Route
 import java.net.SocketTimeoutException
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrl
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
 
 @Config(qualifiers = PHONE)
 class SettingsShots : AppStage() {
+    private var place: HttpUrl? = null
+
+    override val address
+        get() = place
+
     @Config(qualifiers = SCROLL)
     @Test fun settings() { open { open(Route.Settings) }; rule.shoot("settings-dark") }
 
@@ -28,6 +36,25 @@ class SettingsShots : AppStage() {
 
     @Config(qualifiers = TABLET)
     @Test fun settingsTablet() { open { open(Route.Settings) }; rule.shoot("settings-tablet") }
+
+    @Config(qualifiers = TABLET)
+    @Test fun lookTablet() { open(dark = false) { open(Route.Settings); open(Route.Look) }; rule.shoot("look-tablet") }
+
+    @Test
+    fun connected() {
+        place = "https://wizarr.example.com/".toHttpUrl()
+        open { open(Route.Settings) }
+        rule.shoot("settings-connected")
+        rule.onNode(hasText("wizarr.example.com")).assertIsDisplayed()
+        rule.onNode(hasContentDescription(text(R.string.settings_open_web))).assertIsDisplayed()
+        assertEquals("", rule.accessibilityProblems(scrolls = true))
+    }
+
+    @Test fun look() { open(dark = false) { open(Route.Look) }; rule.shoot("look") }
+
+    @Test fun notifications() { open { open(Route.Notifications) }; rule.shoot("notifications") }
+
+    @Test fun about() { open(dark = false) { open(Route.About) }; rule.shoot("about") }
 
     @Test
     fun keys() {

@@ -130,7 +130,7 @@ class InterruptionTest {
             3 -> open(Route.NewInvite())
             4 -> open(Route.Invite(1))
             5 -> open(listOf(Route.Playing("demo-0"), play).random(random))
-            else -> open(listOf(Route.Settings, Route.Servers, Route.History()).random(random))
+            else -> open(listOf(Route.Settings, Route.Look, Route.About, Route.Servers, Route.History()).random(random))
         }
     }
 

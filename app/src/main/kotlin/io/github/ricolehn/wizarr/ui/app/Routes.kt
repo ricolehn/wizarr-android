@@ -54,6 +54,12 @@ sealed interface Route : NavKey {
 
     @Serializable @SerialName("settings") data object Settings : Route
 
+    @Serializable @SerialName("look") data object Look : Route
+
+    @Serializable @SerialName("notifications") data object Notifications : Route
+
+    @Serializable @SerialName("about") data object About : Route
+
     @Serializable @SerialName("api-keys") data object ApiKeys : Route
 
     @Serializable @SerialName("admins") data object Admins : Route
@@ -95,6 +101,13 @@ class Navigator(current: MutableState<Tab>, private val stacks: Map<Tab, Snapsho
             stack.last()::class == route::class -> stack[stack.lastIndex] = route
             else -> stack.add(route)
         }
+    }
+
+    fun openBeside(list: Route, route: Route) {
+        val stack = stack(tab)
+        val index = stack.indexOf(list)
+        if (index >= 0) stack.removeRange(index + 1, stack.size)
+        open(route)
     }
 
     fun select(tab: Tab) {

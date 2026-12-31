@@ -76,20 +76,26 @@ class DemoTourTest {
 
         rule.onNode(hasContentDescription(text(R.string.settings))).performClick()
         settle()
-        val dark = hasText(text(R.string.theme_dark))
-        rule.onNode(dark).performScrollTo()
+        val look = hasText(text(R.string.settings_look))
+        rule.onNode(look).performScrollTo()
         settle()
-        rule.onNode(dark).performClick()
+        rule.shoot("tour/4-settings")
+        assertEquals("", rule.accessibilityProblems(scrolls = true))
+        rule.onNode(look).performClick()
+        settle()
+        rule.onNode(hasText(text(R.string.theme_dark))).performClick()
 
         rule.mainClock.advanceTimeByFrame()
         rule.shoot("tour/4-touched")
         await { runBlocking { graph.settings.settings.first().theme } == ThemeMode.Dark || !advance() }
         rule.film("tour/4-dark", frames = 14, step = 48)
         settle()
-        rule.shoot("tour/5-settings-dark")
+        rule.shoot("tour/5-look-dark")
         assertEquals("", rule.accessibilityProblems())
         assertEquals(ThemeMode.Dark, runBlocking { graph.settings.settings.first().theme })
 
+        rule.onNode(hasContentDescription(text(R.string.back))).performClick()
+        settle()
         rule.mainClock.autoAdvance = true
         rule.onNode(hasText(text(R.string.settings_leave_demo))).performScrollTo()
         rule.mainClock.autoAdvance = false

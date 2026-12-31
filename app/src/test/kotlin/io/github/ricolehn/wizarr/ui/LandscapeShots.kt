@@ -55,5 +55,9 @@ class LandscapeShots : AppStage() {
         assertEquals(Route.Settings, navigator.current)
     }
 
-    @Test fun settings() = shot("settings") { open(Route.Settings) }
+    @Test
+    fun settings() {
+        shot("settings", alone = false) { open(Route.Settings); open(Route.Look) }
+        assertEquals("", rule.accessibilityProblems(scrolls = true))
+    }
 }

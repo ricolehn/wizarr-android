@@ -82,14 +82,7 @@ fun Page(
 ) {
     val navigator = LocalNavigator.current
     val beside = besideList
-    val back: @Composable () -> Unit =
-        navigation
-            ?: {
-                if (!root && !beside) {
-                    val here = LocalRoute.current
-                    GlyphButton(R.drawable.ic_arrow_back, stringResource(R.string.back), { navigator.backFrom(here) })
-                }
-            }
+    val back: @Composable () -> Unit = navigation ?: { if (!root && !beside) BackArrow() }
     LaunchedEffect(fold) { fold.watch() }
     if (root) {
         val tab = LocalTab.current
@@ -123,6 +116,13 @@ fun Page(
         }
         ButtonsProtection()
     }
+}
+
+@Composable
+fun BackArrow() {
+    val navigator = LocalNavigator.current
+    val here = LocalRoute.current
+    GlyphButton(R.drawable.ic_arrow_back, stringResource(R.string.back), { navigator.backFrom(here) })
 }
 
 private fun Modifier.endsAt(padding: PaddingValues): Modifier = drawWithContent {

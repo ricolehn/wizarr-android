@@ -77,6 +77,9 @@ class LongTextTest : AppStage() {
             "servers" to { open(Route.Servers) },
             "server" to { open(Route.Server(1)) },
             "settings" to { open(Route.Settings) },
+            "look" to { open(Route.Look) },
+            "notifications" to { open(Route.Notifications) },
+            "about" to { open(Route.About) },
             "keys" to { open(Route.ApiKeys) },
             "admins" to { open(Route.Admins) },
             "licences" to { open(Route.Licences) },
@@ -110,6 +113,12 @@ class LongTextTest : AppStage() {
     @Test fun serverLarge() = check("server", 2f)
     @Test fun settings() = check("settings", 1f)
     @Test fun settingsLarge() = check("settings", 2f)
+    @Test fun look() = check("look", 1f)
+    @Test fun lookLarge() = check("look", 2f)
+    @Test fun notifications() = check("notifications", 1f)
+    @Test fun notificationsLarge() = check("notifications", 2f)
+    @Test fun about() = check("about", 1f)
+    @Test fun aboutLarge() = check("about", 2f)
     @Test fun apiKeys() = check("keys", 1f)
     @Test fun apiKeysLarge() = check("keys", 2f)
     @Test fun admins() = check("admins", 1f)

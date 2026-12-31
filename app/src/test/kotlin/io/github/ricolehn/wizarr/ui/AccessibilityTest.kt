@@ -58,6 +58,14 @@ class AccessibilityTest : AppStage() {
 
     @Test fun settingsLight() = check(dark = false) { open(Route.Settings) }
 
+    @Test fun look() = check { open(Route.Look) }
+
+    @Test fun lookLight() = check(dark = false) { open(Route.Look) }
+
+    @Test fun notifications() = check { open(Route.Notifications) }
+
+    @Test fun about() = check { open(Route.About) }
+
     @Test fun apiKeys() = check { open(Route.ApiKeys) }
 
     @Test fun admins() = check { open(Route.Admins) }

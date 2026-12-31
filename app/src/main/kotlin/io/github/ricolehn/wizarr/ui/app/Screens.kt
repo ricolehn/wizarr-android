@@ -32,9 +32,12 @@ import io.github.ricolehn.wizarr.ui.playback.PlayScreen
 import io.github.ricolehn.wizarr.ui.playback.PlayingScreen
 import io.github.ricolehn.wizarr.ui.servers.ServerScreen
 import io.github.ricolehn.wizarr.ui.servers.ServersScreen
+import io.github.ricolehn.wizarr.ui.settings.AboutScreen
 import io.github.ricolehn.wizarr.ui.settings.AdminsScreen
 import io.github.ricolehn.wizarr.ui.settings.KeysScreen
 import io.github.ricolehn.wizarr.ui.settings.LicencesScreen
+import io.github.ricolehn.wizarr.ui.settings.LookScreen
+import io.github.ricolehn.wizarr.ui.settings.NotificationsScreen
 import io.github.ricolehn.wizarr.ui.settings.SettingsScreen
 import io.github.ricolehn.wizarr.ui.theme.WizarrTheme
 
@@ -44,6 +47,8 @@ private val InvitesList = list("invites") { Placeholder(R.drawable.ic_local_acti
 private val InvitesDetail = detail("invites")
 private val ServersList = list("servers") { Placeholder(R.drawable.ic_dns, stringResource(R.string.servers_choose)) }
 private val ServersDetail = detail("servers")
+private val SettingsList = list("settings") { Placeholder(R.drawable.ic_settings, stringResource(R.string.settings_choose)) }
+private val SettingsDetail = detail("settings")
 
 internal fun screen(tab: Tab, route: Route, stack: List<Route>, repository: WizarrRepository): NavEntry<Route> {
     val under = stack.getOrNull(stack.indexOf(route) - 1)
@@ -62,6 +67,8 @@ internal fun screen(tab: Tab, route: Route, stack: List<Route>, repository: Wiza
             Route.Servers -> putAll(ServersList)
 
             is Route.Server -> if (Route.Servers in stack) putAll(ServersDetail)
+            Route.Settings -> putAll(SettingsList)
+            Route.Look, Route.Notifications, Route.About, Route.ApiKeys, Route.Admins -> if (Route.Settings in stack) putAll(SettingsDetail)
             else -> {}
         }
     }
@@ -99,6 +106,9 @@ private fun Screen(route: Route) {
         Route.Servers -> ServersScreen()
         is Route.Server -> ServerScreen(route.id)
         Route.Settings -> SettingsScreen()
+        Route.Look -> LookScreen()
+        Route.Notifications -> NotificationsScreen()
+        Route.About -> AboutScreen()
         Route.ApiKeys -> KeysScreen()
         Route.Admins -> AdminsScreen()
         Route.Licences -> LicencesScreen()

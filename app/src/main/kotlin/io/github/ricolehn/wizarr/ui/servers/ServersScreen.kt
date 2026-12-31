@@ -20,6 +20,7 @@ import io.github.ricolehn.wizarr.data.model.Server
 import io.github.ricolehn.wizarr.data.model.ServerHealth
 import io.github.ricolehn.wizarr.data.repo.WizarrRepository
 import io.github.ricolehn.wizarr.ui.FailureNotice
+import io.github.ricolehn.wizarr.ui.app.BackArrow
 import io.github.ricolehn.wizarr.ui.app.LocalNavigator
 import io.github.ricolehn.wizarr.ui.app.LocalRepository
 import io.github.ricolehn.wizarr.ui.app.Page
@@ -31,7 +32,6 @@ import io.github.ricolehn.wizarr.ui.components.Arriving
 import io.github.ricolehn.wizarr.ui.components.BoneRow
 import io.github.ricolehn.wizarr.ui.components.ButtonKind
 import io.github.ricolehn.wizarr.ui.components.Glyph
-import io.github.ricolehn.wizarr.ui.components.GlyphButton
 import io.github.ricolehn.wizarr.ui.components.Group
 import io.github.ricolehn.wizarr.ui.components.GroupRow
 import io.github.ricolehn.wizarr.ui.components.Notice
@@ -65,10 +65,7 @@ fun ServersScreen() {
     Page(
         stringResource(R.string.servers),
         rememberFold(scroll),
-
-        navigation = {
-            GlyphButton(R.drawable.ic_arrow_back, stringResource(R.string.back), { navigator.backFrom(Route.Servers) })
-        },
+        navigation = { BackArrow() },
         onRefresh = {
             repository.servers.refresh()
             repository.health.refresh()
