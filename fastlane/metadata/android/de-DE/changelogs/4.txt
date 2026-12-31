@@ -1,0 +1,4 @@
+- Einstellungen neu geordnet: eine kurze Übersicht mit eigenen Seiten für Aussehen, Benachrichtigungen und App-Infos.
+- App-Sperre und Wizarr im Browser sind in der Übersicht jetzt nur einen Tipp entfernt.
+- Auf großen Bildschirmen stehen Einstellungen und geöffnete Seite nebeneinander.
+- Zurückwischen bei einer neuen Einladung behoben: Die Seite bleibt unter dem Finger ganz und gleitet zurück in ihren Knopf.

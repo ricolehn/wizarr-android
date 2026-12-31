@@ -1,0 +1,4 @@
+- Reorganized settings into a short overview with separate pages for appearance, notifications, and about.
+- App lock and opening Wizarr in the browser are now one tap away in the settings overview.
+- Settings and the open page sit side by side on large screens.
+- Fixed the back gesture on a new invite: the page stays whole under your finger and glides back into its button.
